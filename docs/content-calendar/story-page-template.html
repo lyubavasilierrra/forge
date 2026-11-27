@@ -539,11 +539,8 @@
         .step.wait .line {
           color: var(--tint);
         }
-        .step.wait {
-          border-color: color-mix(in srgb, var(--tint) 85%, transparent);
-          box-shadow: 0 0 10px -4px
-            color-mix(in srgb, var(--tint) 30%, transparent);
-        }
+        /* Lyuba, Nov 27: your-review cards are as quiet as the done ones (same border
+           and glow as every step), only the tint is orange */
         /* Steps after an unapproved script: empty containers, only a hint that more comes */
         .step.ghost {
           display: grid;

@@ -16,7 +16,9 @@ Talk to Lyuba in Russian, plainly, without jargon. Files, commits and docs stay 
    link as `page: "<url>"` into the same `stories` doc, and open it in the right-hand panel with
    Artifact `open` (the story page, not the calendar). Never edit the page's HTML to change its
    content: the page renders from its own database, and you fill it with `ArtifactData` writes to
-   the collections `story` (title, passage, about, langs, Shorts, asset paths, post), `steps` (progress on the Path cards),
+   the collections `story` (title, passage, about, langs, Shorts, asset paths, post, and `hero`: a clean
+   film frame of the scene without text, published with the page for the header), `steps` (progress on
+   the Path cards; add `problem: "<what broke>"` while something is broken, remove it once fixed),
    `waits` (one doc per piece that waits for Lyuba: its Path card says "Your review: ..."; no dots on the top tabs; delete it once she answers),
    `script` (the exact text per language and part: long, 1, 2, quiz, titles) and `publish` (one
    row per piece and platform, status uploaded/scheduled/live). Shapes and a recipe are in that

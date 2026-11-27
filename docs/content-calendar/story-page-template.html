@@ -504,9 +504,15 @@
           column-gap: 14px;
           padding: 14px 16px;
           border-radius: 12px;
-          border: 1px solid var(--line);
           position: relative;
-          background: color-mix(in srgb, var(--tint) 7%, var(--card));
+          /* Lyuba, Nov 27: outlined cards in warm, muted step colours with a soft glow,
+             see-through so the header picture shows through */
+          border: 1px solid color-mix(in srgb, var(--tint) 38%, transparent);
+          box-shadow: 0 0 8px -4px
+            color-mix(in srgb, var(--tint) 20%, transparent);
+          background: color-mix(in srgb, var(--card) 45%, transparent);
+          -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
         }
         .step:not(:last-child)::after {
           content: "";
@@ -534,7 +540,9 @@
           color: var(--tint);
         }
         .step.wait {
-          border-color: color-mix(in srgb, var(--tint) 45%, transparent);
+          border-color: color-mix(in srgb, var(--tint) 85%, transparent);
+          box-shadow: 0 0 10px -4px
+            color-mix(in srgb, var(--tint) 30%, transparent);
         }
         /* Steps after an unapproved script: empty containers, only a hint that more comes */
         .step.ghost {
@@ -655,7 +663,9 @@
           box-shadow: 0 0 0 4px color-mix(in srgb, var(--tint) 25%, transparent);
         }
         .step.todo {
-          background: var(--card);
+          background: color-mix(in srgb, var(--card) 45%, transparent);
+          border-color: var(--line);
+          box-shadow: none;
         }
         .step.todo .name {
           color: var(--muted);
@@ -1216,8 +1226,292 @@
         display: block;
         padding: 14px 16px;
       }
+      /* Lyuba, Nov 27: a film frame behind the header that dissolves into the page */
+      .heroimg {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 360px;
+        z-index: 0;
+        pointer-events: none;
+        background: var(--hero) right 30% / cover no-repeat;
+        -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+        mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+      }
+      .heroimg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(21, 16, 14, 0.85) 0%,
+          rgba(21, 16, 14, 0.35) 55%,
+          rgba(21, 16, 14, 0.1) 100%
+        );
+      }
+      .head {
+        position: relative;
+        z-index: 1;
+      }
+      body.hasHero .head {
+        padding-top: 86px;
+        min-height: 140px;
+        align-items: end;
+      }
+      body.hasHero h1 {
+        font-size: clamp(30px, 4.4vw, 46px);
+        font-weight: 400;
+        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+      }
+      /* Lyuba, Nov 27: the calendar icon sits above the title (Lyuba, Nov 27) */
+      .ttl {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .ttl .calb {
+        order: -1;
+        color: #f0975a;
+      }
+      .ttl .calb:hover {
+        color: #f6b384;
+      }
+      body.hasHero .sub {
+        color: #d9cbbf;
+      }
+      /* Lyuba, Nov 27: no tab row on the overview; a section shows the tabs with a way back */
+      body.onPath .tabs {
+        display: none;
+      }
+      /* Lyuba, Nov 27: the tab row has no background of its own, so the header picture shows behind it;
+         also while it sticks to the top on scroll (Lyuba, Nov 27) */
+      .tabs {
+        z-index: 5;
+        background: transparent;
+        transition: background 0.2s;
+      }
+      /* Lyuba, Nov 27: the tab row and its line run the full width of the screen, edge to edge */
+      .tabs {
+        max-width: none;
+        margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+        margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+        border-bottom: 1px solid var(--line);
+        align-items: stretch;
+      }
+      .tabs .kinds {
+        border-bottom: 0;
+      }
+      .tabs .ovb {
+        align-self: center;
+      }
+
+      /* Lyuba, Nov 27: step characters are outlined shapes with dot eyes; no glow, no depth line */
+      #path .step .bot svg.shape {
+        width: 34px !important;
+        height: 34px !important;
+        /* a very light glow in the state colour (Lyuba, Nov 27) */
+        filter: drop-shadow(0 0 3px var(--glow, transparent));
+        overflow: visible;
+      }
+      .bot .body {
+        transform-box: fill-box;
+        transform-origin: center bottom;
+      }
+      .bot .alive ~ .body,
+      .bot svg.live .body {
+        animation: bob 2.6s ease-in-out infinite;
+      }
+      .bot .zz text {
+        animation: zz 3s ease-in-out infinite;
+      }
+      .bot .zz text + text {
+        animation-delay: 0.6s;
+      }
+      @keyframes zz {
+        0%,
+        100% {
+          opacity: 0.35;
+          transform: translateY(0);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-1.5px);
+        }
+      }
+      #path .name {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      #path .name .sign {
+        display: inline-grid;
+        place-items: center;
+        width: 16px;
+        height: 16px;
+        color: var(--tint);
+      }
+      #path .name .sign svg {
+        width: 16px;
+        height: 16px;
+      }
+      #path .name .sign .pulse {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--tint);
+        animation: pulseDot 1.6s ease-out infinite;
+      }
+      @keyframes pulseDot {
+        0% {
+          box-shadow: 0 0 0 0 color-mix(in srgb, var(--tint) 70%, transparent);
+        }
+        100% {
+          box-shadow: 0 0 0 7px transparent;
+        }
+      }
+      /* no marks right of the bar; the bar runs the full width */
+      #path .prog {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      /* work in progress: a soft light runs along the filled part of the bar */
+      #path .bar.loading i {
+        position: relative;
+        overflow: hidden;
+      }
+      #path .bar.loading i::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.45),
+          transparent
+        );
+        transform: translateX(-100%);
+        animation: barRun 1.8s ease-in-out infinite;
+      }
+      @keyframes barRun {
+        to {
+          transform: translateX(100%);
+        }
+      }
+      .step.stuck {
+        border-color: color-mix(in srgb, var(--tint) 85%, transparent);
+      }
+      .step.stuck .line {
+        color: var(--tint);
+      }
+      .bot svg.stuck .body {
+        animation: shakeX 3s infinite;
+      }
+      @keyframes shakeX {
+        0%,
+        88%,
+        100% {
+          transform: translateX(0);
+        }
+        90% {
+          transform: translateX(-1px);
+        }
+        92% {
+          transform: translateX(1px);
+        }
+        94% {
+          transform: translateX(-1px);
+        }
+        96% {
+          transform: translateX(1px);
+        }
+      }
+      .stext .qlabel {
+        justify-self: start;
+        width: fit-content;
+        margin: 0 0 10px;
+        padding: 3px 10px;
+        border-radius: 6px;
+        font: 600 12px/1.4 var(--sans);
+        letter-spacing: 0.04em;
+        color: #f0975a;
+        background: color-mix(in srgb, #f0975a 16%, transparent);
+      }
+      .stext .qopts {
+        display: grid;
+        gap: 8px;
+        margin: 4px 0 16px;
+        max-width: 560px;
+      }
+      .stext .qopt {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        font: 400 15px/1.4 var(--sans);
+        color: var(--fg);
+        white-space: normal;
+      }
+      .stext .qopt .ql {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 1px solid var(--muted);
+        display: grid;
+        place-items: center;
+        font: 600 11px/1 var(--sans);
+        color: var(--muted);
+      }
+      .stext .qopt.ok {
+        border-color: color-mix(in srgb, #86b88f 70%, transparent);
+        background: color-mix(in srgb, #86b88f 10%, transparent);
+      }
+      .stext .qopt.ok .ql {
+        border-color: #86b88f;
+        background: #86b88f;
+        color: var(--bg);
+      }
+      .stext .qopt.ok::after {
+        content: "Correct";
+        margin-left: auto;
+        font: 600 11px/1 var(--sans);
+        letter-spacing: 0.04em;
+        color: #86b88f;
+      }
+      .stext .qex {
+        margin: 0 0 14px;
+        font: 400 14px/1.55 var(--sans);
+        color: var(--soft);
+        white-space: pre-wrap;
+      }
+      .stext .qex b {
+        font-weight: 600;
+        color: var(--muted);
+      }
+      @keyframes bob {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-1.2px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bot svg.live .body,
+        .bot svg.stuck .body,
+        .bot .zz text,
+        #path .bar.loading i::after,
+        #path .sign .pulse {
+          animation: none;
+        }
+      }
     </style>
 
+    <div class="heroimg" id="heroimg" aria-hidden="true" hidden></div>
     <div class="head">
       <div>
         <div class="ttl">
@@ -1263,8 +1557,8 @@
         class="ovb"
         data-c="path"
         type="button"
-        title="Path"
-        aria-label="Path"
+        title="Overview"
+        aria-label="Back to the overview"
       >
         <svg
           viewBox="0 0 20 20"
@@ -1607,77 +1901,113 @@
       // Story path: the workflow of this devotional. Each step button opens its tab on this same page.
       const renderPath = (() => {
         const NS = "http://www.w3.org/2000/svg"
-        // Pixel robot after the JF mark: wide red block with a slanted bottom edge, big eyes, stub arms, no legs.
-        // Rows 0-1 are the hat (h), drawn in the step's tint, so every robot is its own character.
-        const BODY = [
-          "..rrrrrrrrrrrr..",
-          "..rrrrrrrrrrrr..",
-          "..rrwkrrrrwkrr..",
-          ".rrrkkrrrrkkrrr.",
-          ".rrrrrrrrrrrrrr.",
-          "..rrrrrrrrrrrr..",
-          "..ssrrrrrrrrrr..",
-          ".....sssrrrrrr..",
-          ".........sssrr..",
-        ]
-        const HATS = [
-          ["....hhhhhhhh....", "..hhhhhhhhhhhh.."], // hard hat
-          [".....hhhhhhh....", "....hhhhhhhhhhh."], // cap with a brim
-          ["....hhhhhhhh....", "....hhhhhhhh...."], // beanie
-          ["...h..h..h..h...", "...hhhhhhhhhh..."], // crown
-          ["......hhhh......", "...hhhhhhhhhh..."], // beret
-          ["................", "..hhhhhhhhhhhh.."], // headband
-          [".......hh.......", "....hhhhhhhh...."], // bobble hat
-          ["..hh........hh..", "..hhhhhhhhhhhh.."], // headphones
-        ]
-        function bot(i, tint, asleep, alive) {
-          const svg = document.createElementNS(NS, "svg")
-          svg.setAttribute("viewBox", "0 0 16 11")
-          svg.setAttribute("shape-rendering", "crispEdges")
-          svg.setAttribute("aria-hidden", "true")
-          const col = asleep
-            ? {
-                r: "#4a3a33",
-                s: "#3a2c27",
-                k: "#15100e",
-                w: "#6b5a50",
-                f: "#3a2c27",
-                h: "#5a4a42",
-              }
-            : {
-                r: "#e2583a",
-                s: "#a83e22",
-                k: "#1a0f0d",
-                w: "#ffffff",
-                f: "#6b2a24",
-                h: tint,
-              }
-          const eyes = []
-          ;[...HATS[i % HATS.length], ...BODY].forEach((row, y) =>
-            [...row].forEach((c, x) => {
-              if (c === ".") return
-              const r = document.createElementNS(NS, "rect")
-              r.setAttribute("x", x)
-              r.setAttribute("y", y)
-              r.setAttribute("width", 1)
-              r.setAttribute("height", 1)
-              const eye = c === "k" || c === "w"
-              r.setAttribute("fill", eye ? col.r : col[c])
-              svg.appendChild(r)
-              if (eye) {
-                const e = r.cloneNode()
-                e.setAttribute("fill", col[c])
-                eyes.push(e)
-              }
-            }),
+        // Lyuba, Nov 27: one simple outlined shape per step, with eyes.
+        // todo: grey, eyes closed · work / wait: looks around, blinks, bobs · done: smiling eyes.
+        const SHAPES = {
+          script: {
+            d: "M11 4h12.5a3 3 0 0 1 2.1.9l6.5 6.5a3 3 0 0 1 .9 2.1V33a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z",
+            eyes: [
+              [16, 20],
+              [24.5, 20],
+            ],
+          },
+          cover: {
+            d: "M7 8h26a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z",
+            eyes: [
+              [15, 21],
+              [25, 21],
+            ],
+          },
+          long: {
+            d: "M12.2 5.6l20.6 11.9a2.9 2.9 0 0 1 0 5L12.2 34.4A2.9 2.9 0 0 1 7.9 31.9V8.1a2.9 2.9 0 0 1 4.3-2.5z",
+            eyes: [
+              [13.5, 20],
+              [20.5, 20],
+            ],
+          },
+          shorts: {
+            d: "M16 3h8a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5z",
+            eyes: [
+              [16.5, 16],
+              [23.5, 16],
+            ],
+          },
+          post: {
+            d: "M10 6h20a7 7 0 0 1 7 7v8a7 7 0 0 1-7 7H19l-7.2 6.4a1 1 0 0 1-1.7-.8V28A7 7 0 0 1 3 21v-8a7 7 0 0 1 7-7z",
+            eyes: [
+              [15, 17],
+              [25, 17],
+            ],
+          },
+          pub: {
+            d: "M20 4a16 16 0 1 1 0 32a16 16 0 1 1 0-32z",
+            eyes: [
+              [15, 19],
+              [25, 19],
+            ],
+          },
+        }
+        let botN = 0
+        const mix = (hex, to, t) => {
+          const n = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16))
+          const a = n(hex),
+            b = n(to)
+          return (
+            "#" +
+            a
+              .map((v, k) =>
+                Math.round(v + (b[k] - v) * t)
+                  .toString(16)
+                  .padStart(2, "0"),
+              )
+              .join("")
           )
-          const g = document.createElementNS(NS, "g")
-          g.setAttribute("class", "eyes" + (alive ? " alive" : ""))
-          const lid = document.createElementNS(NS, "g")
-          lid.setAttribute("class", "lid")
-          eyes.forEach((e) => lid.appendChild(e))
-          g.appendChild(lid)
-          svg.appendChild(g)
+        }
+        function shapeBot(id, tint, state) {
+          const S = SHAPES[id] || SHAPES.pub
+          const live = state === "work" || state === "wait"
+          const base = state === "todo" ? "#5a4a42" : tint
+          const ink = state === "todo" ? "#2a201c" : "#1a0f0d"
+          const g = "sb" + ++botN
+          const eyes = S.eyes
+            .map(([x, y]) =>
+              state === "todo"
+                ? `<rect x="${x - 2}" y="${y}" width="4" height="1.6" rx=".8" fill="${ink}"/>`
+                : state === "done"
+                  ? `<path d="M${x - 2} ${y + 1} q2 -3.2 4 0" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>`
+                  : `<rect x="${x - 1.7}" y="${y - 3}" width="3.4" height="6" rx="1.7" fill="${ink}"/><rect x="${x - 0.9}" y="${y - 2.2}" width="1.1" height="1.4" rx=".5" fill="#fff" opacity=".85"/>`,
+            )
+            .join("")
+          const svg = document.createElementNS(NS, "svg")
+          svg.setAttribute("viewBox", "0 0 40 40")
+          svg.setAttribute(
+            "class",
+            "shape" +
+              (live ? " live" : "") +
+              (state === "stuck" ? " stuck" : ""),
+          )
+          if (state !== "todo") svg.style.setProperty("--glow", tint + "59")
+          svg.setAttribute("aria-hidden", "true")
+          // volume: a light-to-dark gradient, a soft highlight at the top left and a darker rim at the bottom
+          // a plain outline in the step colour on a dark face
+          const line = state === "todo" ? "#6b5a50" : tint
+          const face = mix("#15100e", line, 0.06)
+          const eyesO = S.eyes
+            .map(([x, y]) =>
+              state === "todo"
+                ? `<path d="M${x - 1.8} ${y + 0.8}h3.6" stroke="${line}" stroke-width="1.6" stroke-linecap="round"/>`
+                : state === "done"
+                  ? `<path d="M${x - 2} ${y + 1} q2 -3.2 4 0" fill="none" stroke="${line}" stroke-width="1.7" stroke-linecap="round"/>`
+                  : `<rect x="${x - 1.5}" y="${y - 2.6}" width="3" height="5.2" rx="1.5" fill="${line}"/>`,
+            )
+            .join("")
+          svg.innerHTML =
+            `<g class="body"><path d="${S.d}" fill="${face}" stroke="${line}" stroke-width="1.8" stroke-linejoin="round"/>` +
+            `<g class="eyes${live ? " alive" : ""}"><g class="lid">${eyesO}</g></g></g>` +
+            // a step not started yet is asleep: two small z's drift up beside it
+            (state === "todo"
+              ? `<g class="zz" fill="${line}" font-family="Inter, sans-serif" font-weight="700"><text x="31" y="8" font-size="10">z</text><text x="38" y="0" font-size="8">z</text></g>`
+              : "")
           return svg
         }
         const I = (d) =>
@@ -1711,42 +2041,42 @@
           {
             id: "script",
             name: "Script",
-            tint: "#4fc3a1",
+            tint: "#d9b56a",
             icon: "doc",
             tab: "script",
           },
           {
             id: "cover",
             name: "Covers",
-            tint: "#e88aa8",
+            tint: "#e8a97c",
             icon: "image",
             tab: "cover",
           },
           {
             id: "long",
             name: "Long video",
-            tint: "#a78bfa",
+            tint: "#e0843f",
             icon: "play",
             tab: "long",
           },
           {
             id: "shorts",
             name: "Shorts",
-            tint: "#f0975a",
+            tint: "#d2553e",
             icon: "play",
             tab: "shorts",
           },
           {
             id: "post",
             name: "Community post",
-            tint: "#efd08a",
+            tint: "#a8434f",
             icon: "chat",
             tab: "post",
           },
           {
             id: "pub",
             name: "Publish",
-            tint: "#5cc8d8",
+            tint: "#c99a5b",
             icon: "sched",
             tab: "pub",
           },
@@ -1810,14 +2140,22 @@
               : ""
             const prevDone =
               i > 0 && p[i - 1][1] > 0 && p[i - 1][0] === p[i - 1][1]
-            const state = waits
-              ? "wait"
-              : t > 0 && d === t
-                ? "done"
-                : d > 0 || prevDone
-                  ? "work"
-                  : "todo"
-            return { S, pct, line: waits ? waitLine : line, state }
+            // Lyuba, Nov 27: a step doc may carry problem: "<what broke>"; the step then shows as stuck (red)
+            const sd = STEPDOCS[S.id + "-" + g]
+            const problem =
+              sd && typeof sd.problem === "string" && sd.problem
+                ? sd.problem
+                : ""
+            const state = problem
+              ? "stuck"
+              : waits
+                ? "wait"
+                : t > 0 && d === t
+                  ? "done"
+                  : d > 0 || prevDone
+                    ? "work"
+                    : "todo"
+            return { S, pct, line: problem || (waits ? waitLine : line), state }
           }).map((x, i, all) =>
             // Publish is never done while an earlier step is still open (not reviewed, not made yet)
             x.S.id === "pub" &&
@@ -1844,29 +2182,42 @@
               return
             }
             li.className = "step " + state
-            li.style.setProperty("--tint", S.tint)
+            // Lyuba, Nov 27: the colour says the state, not the step:
+            // working = gold, done = green, your review = orange, problem = red, not started = grey
+            const tint =
+              {
+                work: "#d9b56a",
+                done: "#86b88f",
+                wait: "#e0843f",
+                stuck: "#d2553e",
+              }[state] || "#8a7a70"
+            li.style.setProperty("--tint", tint)
             const b = document.createElement("div")
             b.className = "bot"
-            b.appendChild(
-              bot(
-                i,
-                S.tint,
-                state === "todo",
-                state === "work" || state === "wait", // bots on steps in progress look around and blink
-              ),
-            )
+            b.appendChild(shapeBot(S.id, tint, state))
             const mid = document.createElement("div")
             mid.className = "mid"
             const n = document.createElement("div")
             n.className = "name"
             n.textContent = S.name
-            if (state === "done") {
-              const ok = document.createElement("span")
-              ok.className = "ok"
-              ok.innerHTML = ICON.check
-              ok.setAttribute("role", "img")
-              ok.setAttribute("aria-label", "Done")
-              n.appendChild(ok)
+            // Lyuba, Nov 27: a small sign after the name instead of a text label:
+            // done = check, your review = pencil, problem = pulsing dot; work shows in the bar itself
+            const SIGN = {
+              done: [ICON.check, "Done"],
+              wait: [
+                '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16H4v-3z"/><path d="M11.5 5.5l3 3"/></svg>',
+                "Waits for your review",
+              ],
+              stuck: ['<i class="pulse"></i>', "Problem"],
+            }[state]
+            if (SIGN) {
+              const st = document.createElement("span")
+              st.className = "sign"
+              st.innerHTML = SIGN[0]
+              st.setAttribute("role", "img")
+              st.setAttribute("aria-label", SIGN[1])
+              st.title = SIGN[1]
+              n.appendChild(st)
             }
             const bar = document.createElement("div")
             bar.className = "bar"
@@ -1894,13 +2245,15 @@
               work: "In progress",
               todo: "Later",
               wait: "Waits for you",
+              stuck: "Problem",
             }[state]
             m.setAttribute("aria-label", m.title)
             m.setAttribute("role", "img")
             // done: the check sits by the name only, nothing right of the bar
             m.innerHTML =
               state === "done" ? "" : state === "todo" ? ICON.clock : "<i></i>"
-            prog.append(bar, m)
+            if (state === "work") bar.classList.add("loading")
+            prog.append(bar)
             const sl = document.createElement("div")
             sl.className = "line"
             sl.textContent = line
@@ -2123,6 +2476,58 @@
           .split("\n")
           .forEach((line) => {
             const m = /^(#{1,2}) (.*)$/.exec(line)
+            // Lyuba, Nov 27: a quiz reads like the YouTube quiz post.
+            // "Question: …" / "Вопрос: …" gets a Quiz label; "A. …" lines are answer boxes,
+            // "(correct)" / "(верный ответ)" at the end marks the right one; "Explanation: …" / "Пояснение: …" sits under them.
+            const q = /^(Question|Вопрос):\s*(.*)$/i.exec(line)
+            const o = /^([A-DА-Г])[.)]\s+(.*)$/.exec(line)
+            const x = /^(Explanation|Пояснение):\s*(.*)$/i.exec(line)
+            if (q) {
+              const lab = document.createElement("div")
+              lab.className = "qlabel"
+              lab.textContent =
+                q[1].toLowerCase() === "вопрос" ? "Викторина" : "Quiz"
+              const qq = document.createElement("p")
+              qq.className = "rv qq"
+              qq.textContent = q[2]
+              out.push(lab, qq)
+              cur = null
+              return
+            }
+            if (o) {
+              let box = out[out.length - 1]
+              if (!box || box.className !== "qopts") {
+                box = document.createElement("div")
+                box.className = "qopts"
+                out.push(box)
+              }
+              const ok = /\s*\((correct|верный ответ)\)\s*$/i.test(o[2])
+              const opt = document.createElement("div")
+              opt.className = "qopt" + (ok ? " ok" : "")
+              const letter = document.createElement("span")
+              letter.className = "ql"
+              letter.textContent = o[1]
+              const t = document.createElement("span")
+              t.textContent = o[2].replace(
+                /\s*\((correct|верный ответ)\)\s*$/i,
+                "",
+              )
+              opt.append(letter, t)
+              if (ok) opt.title = "Correct answer"
+              box.append(opt)
+              cur = null
+              return
+            }
+            if (x) {
+              const ex = document.createElement("p")
+              ex.className = "qex"
+              const b = document.createElement("b")
+              b.textContent = x[1] + " "
+              ex.append(b, x[2])
+              out.push(ex)
+              cur = null
+              return
+            }
             if (m) {
               const h = document.createElement(m[1] === "#" ? "h3" : "h4")
               h.className = m[1] === "#" ? "sh1" : "sh2"
@@ -2349,6 +2754,14 @@
         setLang(join(c, g))
         const title =
           (STORY && typeof STORY.title === "string" && STORY.title) || ""
+        const hero = STORY && okSrc(STORY.hero) ? STORY.hero : ""
+        $("heroimg").hidden = !hero
+        document.body.classList.toggle("hasHero", !!hero)
+        if (hero)
+          $("heroimg").style.setProperty(
+            "--hero",
+            "url(" + JSON.stringify(hero) + ")",
+          )
         $("storyTitle").textContent =
           title || (DATA === "loading" ? "" : "Story")
         if (title) document.title = title
@@ -2371,6 +2784,7 @@
         if (split(l)[0] === "script" && lastKind !== "script") PART = "long"
         lastKind = split(l)[0]
         LANG = l
+        document.body.classList.toggle("onPath", split(l)[0] === "path")
         try {
           localStorage.setItem("ph-lang", l)
         } catch (e) {}

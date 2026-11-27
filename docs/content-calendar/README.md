@@ -153,8 +153,9 @@ Short's key (`refl`, `hist`, `insight`...), and the long form is the bare langua
       "C": "cover-en-C.jpg"
     }
   },
+  "hero": "hero.jpg", // a clean film frame of the scene (no text), published with the page; the header fades it into the page (Lyuba, Nov 27)
   "figma": "https://www.figma.com/design/...", // optional, Covers tab button
-  "calendar": "", // optional; the icon after the title links to the content calendar by default, "" hides it (curator pages)
+  "calendar": "", // optional; the orange icon above the title links to the content calendar by default, "" hides it (curator pages)
   "post": {
     // Post tab, per language; the page publishes avatar.png as the channel picture
     "en": {
@@ -189,7 +190,26 @@ already have a steps doc or publish rows is never locked, so the script step can
 { "step": "long", "lang": "en", "done": 3, "total": 3, "line": "5:46" }
 ```
 
+Path look (Lyuba, Nov 27): the overview has no tab row (a card opens its tab; the Path icon in the
+tab row leads back), and the card colour says the state, not the step:
+
+| State | When                                 | Colour           | Sign after the name                     |
+| ----- | ------------------------------------ | ---------------- | --------------------------------------- |
+| work  | started, not finished                | gold `#d9b56a`   | none; a light runs along the bar        |
+| wait  | a `waits` doc for this step          | orange `#e0843f` | pencil                                  |
+| stuck | the steps doc has `problem`          | red `#d2553e`    | pulsing dot; the line shows the problem |
+| done  | `done >= total`, everything approved | green `#86b88f`  | check                                   |
+| todo  | not started                          | grey             | none; the robot sleeps (z z)            |
+
+Something broke (a failed render, a missing file)? Add `"problem": "Render failed twice, retrying tonight"`
+to that steps doc, and remove the field (`{"__delete__": true}`) once it is fixed.
+
 **Post tab** (`story/main.post.<lang>`): a quiz is `{chan, when, q, opts, answer, ex}`; an image post (verse, promise) is `{chan, when, img, q}` with `img` a published file (e.g. `post-ru-v1.jpg`) and `q` the caption (Lost Sheep, Nov 26). `post.<lang>` may also be a list (Amen post + verse post); the tab shows them one under another in list order.
+
+**Quiz text** (Lyuba, Nov 27): the `quiz` script part reads like the YouTube quiz post when written as
+`Question: …` (`Вопрос: …`), then one `A. …` line per answer (`А.`, `Б.`, `В.` in Russian) with
+`(correct)` (`(верный ответ)`) after the right one, then `Explanation: …` (`Пояснение: …`). Only that
+language's quiz goes in each doc.
 
 **Switcher labels**: a script doc may carry `label` ("Verse", "Quiz", "Promise"); the post part shows it in the Script switcher instead of the default "Post" (Lyuba, Nov 26).
 
@@ -201,8 +221,8 @@ Titles part), no pause marks inside the text, no markup syntax like `|*word*|` (
 
 **`waits`**: one doc per piece that waits for Lyuba, id `<tab>-<lang>`; `tab` is `script`,
 `cover`, `long`, `post`, `pub` or a Short's key (`refl`, `hist`). There are no dots on the top
-tab row (Lyuba, Nov 26). Instead its Path card takes the wait state in the step's own
-tint (border, dot and the line "Your review: <what>"; never red), and inside the Shorts switcher
+tab row (Lyuba, Nov 26). Instead its Path card turns orange with a pencil after the name
+and the line "Your review: <what>" (never red), and inside the Shorts switcher
 the waiting Short gets the orange dot. `what` defaults to the Short's switcher label
 ("2 · History") or the step
 name. Delete the doc as soon as she has answered.

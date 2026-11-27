@@ -927,7 +927,8 @@
       .row #save {
         margin-left: 0;
       }
-      #mic {
+      #mic,
+      .row .mic {
         margin-left: auto;
         width: 40px;
         padding: 0;
@@ -977,7 +978,8 @@
           order: -1;
         }
       }
-      #mic[aria-pressed="true"] {
+      #mic[aria-pressed="true"],
+      .mic[aria-pressed="true"] {
         border-color: var(--red);
         color: var(--red);
       }
@@ -2303,8 +2305,13 @@
           btn.type = "submit"
           btn.className = "primary"
           btn.textContent = "Save"
-          r.append(st, btn)
+          const mic = micButton()
+          r.append(st, mic, btn)
           form.append(ta, r)
+          wireMic(mic, ta, (m, bad) => {
+            st.textContent = m
+            st.classList.toggle("err", !!bad)
+          })
           form.onsubmit = async (e) => {
             e.preventDefault()
             const text = ta.value.trim()
@@ -2670,6 +2677,12 @@
         seek = $("seek"),
         note = $("note"),
         state = $("state")
+      // dictation state, declared early: cover rows wire their mics while the page first renders
+      let DICT = null,
+        MIC_ON = null,
+        MIC_OFF = false
+      const MICS = []
+      const MIC_SVG = $("mic").innerHTML
       let LANG = "path-en"
       try {
         const l = localStorage.getItem("ph-lang")
@@ -3095,63 +3108,84 @@
         $("save").disabled = false
       })
       refresh()
+      // Dictation on every note box (Lyuba, Nov 27): one dictation for the page, routed to the box
+      // whose mic was pressed. Mics stay hidden where dictation is not offered or was refused.
+      function wireMic(btn, ta, sayFn, before) {
+        MICS.push(btn)
+        btn.hidden = !DICT || MIC_OFF
+        btn.onclick = () => {
+          if (!DICT || MIC_OFF) return
+          if (MIC_ON && MIC_ON.btn === btn) {
+            DICT.stop().catch(() => {})
+            return
+          }
+          if (MIC_ON) DICT.stop().catch(() => {})
+          if (before) before()
+          MIC_ON = { btn, ta, say: sayFn, base: ta.value }
+          DICT.start({ language: LANG.endsWith("ru") ? "ru" : "en" }).catch(
+            (err) => {
+              if (err && err.code === "not_granted") micOff(sayFn)
+              else if (err && err.code !== "dismissed")
+                sayFn("Dictation did not start. Try again or type.", true)
+            },
+          )
+        }
+      }
+      function micButton() {
+        const b = document.createElement("button")
+        b.type = "button"
+        b.className = "mic"
+        b.title = "Dictate"
+        b.setAttribute("aria-label", "Dictate")
+        b.setAttribute("aria-pressed", "false")
+        b.innerHTML = MIC_SVG
+        return b
+      }
+      function micOff(sayFn) {
+        MIC_OFF = true
+        MICS.forEach((b) => (b.hidden = true))
+        if (sayFn) sayFn("Dictation is off. You can type the note.")
+      }
+      wireMic($("mic"), note, say, () => v.pause())
       ;(async () => {
         const d = await (window.claude && window.claude.use
           ? window.claude.use("dictation")
           : null)
         if (!d) return
-        const mic = $("mic")
-        mic.hidden = false
-        let base = "",
-          live = false,
-          refused = false
+        DICT = d
+        MICS.forEach((b) => (b.hidden = MIC_OFF))
         const show = (partial) => {
-          note.value =
+          const T = MIC_ON
+          if (!T) return
+          const base = T.base
+          T.ta.value =
             base +
             (partial
               ? (base && !base.endsWith(" ") && !base.endsWith("\n")
                   ? " "
                   : "") + partial
               : "")
-          try {
-            localStorage.setItem("ph-draft", note.value)
-          } catch (e) {}
+          T.ta.dispatchEvent(new Event("input", { bubbles: true }))
         }
         d.onPartial(({ text }) => show(text))
         d.onFinal(({ text }) => {
-          base = base + (base && !/[\s]$/.test(base) ? " " : "") + text
+          if (!MIC_ON) return
+          const base = MIC_ON.base
+          MIC_ON.base = base + (base && !/[\s]$/.test(base) ? " " : "") + text
           show("")
         })
-        d.onState(({ state: s, reason }) => {
-          live = s === "listening" || s === "starting"
-          mic.setAttribute("aria-pressed", live)
-          mic.title = live ? "Stop dictation" : "Dictate"
-          if (live) say("Listening…")
-          else if (reason === "not_granted") {
-            refused = true
-            mic.hidden = true
-            say("Dictation is off. You can type the note.")
-          } else if (state.textContent === "Listening…") say("")
-        })
-        mic.onclick = () => {
-          if (refused) return
-          if (live) {
-            d.stop().catch(() => {})
-            return
+        d.onState(({ state: st, reason }) => {
+          const live = st === "listening" || st === "starting"
+          const T = MIC_ON
+          if (!T) return
+          T.btn.setAttribute("aria-pressed", live)
+          T.btn.title = live ? "Stop dictation" : "Dictate"
+          if (live) T.say("Listening…")
+          else {
+            if (reason === "not_granted") micOff(T.say)
+            else T.say("")
           }
-          v.pause()
-          base = note.value
-          d.start({ language: LANG.endsWith("ru") ? "ru" : "en" }).catch(
-            (err) => {
-              if (err && err.code === "not_granted") {
-                refused = true
-                mic.hidden = true
-                say("Dictation is off. You can type the note.")
-              } else if (err && err.code !== "dismissed")
-                say("Dictation did not start. Try again or type.", true)
-            },
-          )
-        }
+        })
       })()
       ;(async () => {
         db = await (window.claude && window.claude.use

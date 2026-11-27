@@ -206,6 +206,11 @@ to that steps doc, and remove the field (`{"__delete__": true}`) once it is fixe
 
 **Post tab** (`story/main.post.<lang>`): a quiz is `{chan, when, q, opts, answer, ex}`; an image post (verse, promise) is `{chan, when, img, q}` with `img` a published file (e.g. `post-ru-v1.jpg`) and `q` the caption (Lost Sheep, Nov 26). `post.<lang>` may also be a list (Amen post + verse post); the tab shows them one under another in list order.
 
+**Dictation** (Lyuba, Nov 27): every text box on the page has a mic button next to Save (video and
+Shorts notes, each cover's note, the post note), so she can dictate changes. Any new text box
+added to the template gets one too: build it with `micButton()` and connect it with
+`wireMic(button, textarea, sayFn)`; one dictation serves the whole page.
+
 **Quiz text** (Lyuba, Nov 27): the `quiz` script part reads like the YouTube quiz post when written as
 `Question: …` (`Вопрос: …`), then one `A. …` line per answer (`А.`, `Б.`, `В.` in Russian) with
 `(correct)` (`(верный ответ)`) after the right one, then `Explanation: …` (`Пояснение: …`). Only that

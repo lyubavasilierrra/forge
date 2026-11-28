@@ -553,17 +553,19 @@
           border-style: dashed;
           padding: 22px 16px 0 74px;
         }
+        .step.ghost .gname {
+          font-weight: 600;
+          font-size: 16px;
+          color: var(--fg);
+          opacity: 0.32;
+        }
         .step.ghost i {
           display: block;
-          height: 8px;
-          width: 38%;
-          border-radius: 4px;
-          background: var(--line);
-          opacity: 0.7;
-        }
-        .step.ghost i + i {
+          height: 6px;
           width: 62%;
           margin-top: 12px;
+          border-radius: 3px;
+          background: var(--line);
           opacity: 0.45;
         }
         .name .ok {
@@ -2180,11 +2182,12 @@
             const li = document.createElement("li")
             if (locked && i > 0) {
               li.className = "step ghost"
-              li.setAttribute("aria-hidden", "true")
-              li.append(
-                document.createElement("i"),
-                document.createElement("i"),
-              )
+              // Lyuba, Nov 28: the future steps already carry their names, faint, so a new
+              // story shows what is coming
+              const gn = document.createElement("span")
+              gn.className = "gname"
+              gn.textContent = S.name
+              li.append(gn, document.createElement("i"))
               flow.appendChild(li)
               return
             }

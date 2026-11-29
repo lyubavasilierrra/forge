@@ -6941,9 +6941,15 @@ function Background({
           // With an intro overlay the lead is silent footage only in name:
           // the owner wants the film heard from the first frame, the overlay
           // sitting over a speaking film rather than a muted one.
-          const lead = card.intro
-            ? 0
-            : Math.round((card.mutedLeadSec ?? 0) * fps)
+          // Film-first (`brand` intro, Lyuba 2026-11-29, second story in a
+          // row): the lead is footage from BEFORE the scene, so its sound is
+          // the previous scene's dialogue. It stays silent; the film's sound
+          // comes in with the scene's first word (the window is snapped to it).
+          const silentLead = card.intro === "brand"
+          const lead =
+            card.intro && !silentLead
+              ? 0
+              : Math.round((card.mutedLeadSec ?? 0) * fps)
           // Full devo: near-full, quick fades (clip plays alone, music ducked).
           // Teaser (videoAudioLevel set): quiet + slow fade in/out so it eases
           // gently under the music bed.
@@ -6975,7 +6981,11 @@ function Background({
             (props.shortForm ? 0.5 : slow ? 2 : fullBleedVideo ? 0.12 : 0.5) *
               fps,
           )
-          const rise = interpolate(f, [lead, lead + fin], [0, 1], {
+          // A silent lead ends right on the first word, so the ramp starts a
+          // beat early and is short: the word must not be faded in.
+          const riseFrom = silentLead ? lead - Math.round(0.12 * fps) : lead
+          const riseTo = silentLead ? lead + Math.round(0.12 * fps) : lead + fin
+          const rise = interpolate(f, [riseFrom, riseTo], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           })

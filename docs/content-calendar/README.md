@@ -367,7 +367,8 @@ Fri story clip Sat RU 17:00 / EN 21:00, rotation the next Tue RU 17:00 / EN 21:0
 ### December 2026 and January 2027 (approved Nov 3)
 
 Full plan: https://claude.ai/artifact/2b9cbe8zdKtNXrEysNBTts (from the "New Script" session).
-From Dec 1: two long forms a week, Tue and Fri, RU 08:00 + EN 13:00 Kyiv, same story on both
+From Dec 1: two long forms a week, Tue and Fri, RU + EN both 13:00 Kyiv (RU back from 08:00 on Nov 29;
+an RU Short on a long-form day goes at 17:00), same story on both
 channels. Each long form has two Shorts: the film-verse clip the next day and the rotation Short
 (reflection / verse, alternating from The Beginning = reflection) on Thu for a Tuesday story and
 on Mon for a Friday story; RU 13:00, EN 17:00 on YT + FB + IG (one FB post a day). Weekend and

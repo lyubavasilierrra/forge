@@ -127,6 +127,13 @@ comment thread.
     - Then lay the channel logo animation over it in post:
       `/Users/mac/Desktop/Social Media/Ready/work/logo-overlay.sh <in> <out> ru|en`.
     - The RU channel is «Библия ближе», never Daily Bible Pause.
+    - The first seconds are SILENT (Lyuba, Nov 29, Great Banquet; caught in two stories in a row). The 3 s brand
+      lead is footage from before the scene and used to play the previous scene's dialogue.
+      `DevotionalVideo.tsx` now keeps the lead silent for `--intro=brand` (`silentLead`). For a finished video,
+      mute it, don't re-render: measure the level in 0.1 s steps over 0-4 s, find where the old voice ends
+      (Banquet: 2.3 s), mute to there and fade in (squared) to just before the first word:
+      `ffmpeg -i in.mp4 -c:v copy -af "volume='if(lt(t,2.3),0,if(lt(t,2.95),pow((t-2.3)/0.65,2),1))':eval=frame" -c:a aac -b:a 192k out.mp4`.
+      Listen to 0-4 s in the QA pass.
     - A plain clip-first render opens with the default cover ("4 min", the step list, DAILY BIBLE PAUSE on RU).
       Seventy-Two had to be redone because of it.
     - Classic (spoken opening first) or film-first: follow the story's calendar note, or ask Lyuba via the Calendar

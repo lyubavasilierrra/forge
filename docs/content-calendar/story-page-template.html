@@ -1266,6 +1266,12 @@
         min-height: 140px;
         align-items: end;
       }
+      /* Lyuba, Nov 30: the language switcher sits level with the series line above the title,
+         centres aligned (switcher 36px tall, series line 32px) */
+      .head > .tools {
+        align-self: start;
+        margin-top: -2px;
+      }
       body.hasHero h1 {
         font-size: clamp(30px, 4.4vw, 46px);
         font-weight: 400;

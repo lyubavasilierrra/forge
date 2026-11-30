@@ -1458,6 +1458,7 @@
     const c = String(p.cut || parseId(p).cut).toLowerCase()
     if (p.kind === "post") return postType(p)
     if (/refl/.test(c)) return "refl."
+    if (/devotional/.test(c)) return "devo"
     if (/conclu/.test(c)) return "concl."
     if (/insight|history|language|vox|word/.test(c)) return "insight"
     // A piece of the film is a "clip"; a Bible verse card is a "verse".

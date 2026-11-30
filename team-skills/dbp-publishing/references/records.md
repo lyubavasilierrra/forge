@@ -65,7 +65,7 @@ Real-row ids: `<story>-long-<channel>` and `<story>-<short|reel|post>-<cut>-<cha
 - A Facebook + Instagram row puts the Instagram URL in `links.ig`. Rows that belong in one tile but have different ids share a `group` value.
 - A Short whose platforms run at different clock times gets one row per platform, each with its own date. Example: an English Short at 02:00 the next day on YouTube, and the same cut at 17:00 the day before on Meta.
 
-If a calendar keeper writes the rows, send it the same fields in one short message: story, kind/cut, platforms, status, date and time, title, links, and the local file path for the thumbnail.
+If a calendar keeper writes the rows, send it the same fields in one short message: story, kind/cut, platforms, status, date and time, title and links. Include the local path of the leading cover (long form) or of the final mp4 (Short or reel), so the keeper can make and upload the tile picture; a row without it shows no thumbnail.
 
 - A `scheduled` row turns into a posted tile by itself once its time passes. Update it only to add Meta links.
 

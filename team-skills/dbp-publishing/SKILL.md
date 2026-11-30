@@ -57,7 +57,7 @@ With no browser tool, use manual mode: give the person one copy-ready sheet per 
 7. **Record.** Do this right after each piece is scheduled, not at the end (`references/records.md`):
    - the story page `publish` row: status and URL;
    - a `SCHEDULED` line in the story log;
-   - the calendar row.
+   - the calendar row, with the local path of the cover (long form) or the final mp4 (Short) for its tile picture.
 8. **Report.** Send the person one short message in `{{REPORT_LANGUAGE}}`:
    - the read-back table, short;
    - what is scheduled: piece, platform, date and time, link;

@@ -346,11 +346,12 @@
   }
   .short.devo .pic {
     width: 56px;
-    box-shadow: 0 0 0 2px #e9b949;
   }
+  /* No colour (Lyuba, Nov 30: the gold was too loud); capitals set it apart. */
   .short.devo .ct {
-    color: #e9b949;
+    color: var(--soft);
     font-weight: 700;
+    letter-spacing: 0.04em;
   }
   /* Posts (Community, carousels) are square, like the post image; with no image yet they show
      what kind of post it is: poll, verse, fact. */
@@ -1640,7 +1641,7 @@
       (it.long
         ? '<span class="nm">' + esc(it.label) + "</span>"
         : '<span class="ct">' +
-          esc(it.label === "devo" ? "devo 1–2′" : it.label) +
+          esc(it.label === "devo" ? "DEVO 1–2" : it.label) +
           "</span>") +
       "</button>"
     )

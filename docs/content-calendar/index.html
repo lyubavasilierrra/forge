@@ -1875,6 +1875,7 @@
       esc(when) +
       "</div>" +
       btns +
+      pageBtn(it) +
       startBtn(it) +
       "</div>" +
       '<div class="ov-thumb ' +
@@ -1885,6 +1886,16 @@
     ov.hidden = false
     hideTip()
     document.getElementById("ovx").focus()
+  }
+  // Every piece of a story opens that story's page (Lyuba, Nov 30).
+  function pageBtn(it) {
+    const url = pageFor(it.story)
+    if (!url) return ""
+    return (
+      '<a class="pbtn" href="' +
+      esc(url) +
+      '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg>Story page<small>Open ↗</small></a>'
+    )
   }
   // A planned devotional (long form, not yet made) can be started from here: the click files a
   // `requests` doc {kind: "start"}; the Calendar session opens the story's own session from it.
@@ -1998,6 +2009,23 @@
       .replace(/['’]/g, "")
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "")
+  // The story page link for a calendar row's story. Story docs are keyed by slug, but some sessions
+  // dropped a leading "The"/"A" or used `title` instead of `name`, so match those too.
+  function pageFor(story) {
+    const k = slug(story)
+    if (!k) return ""
+    const bare = k.replace(/^(the|a)-/, "")
+    const hit =
+      stories[k] ||
+      stories[bare] ||
+      Object.entries(stories).find(
+        ([id, d]) =>
+          id.replace(/^(the|a)-/, "") === bare ||
+          slug(d.name) === k ||
+          slug(d.title) === k,
+      )?.[1]
+    return (hit && hit.page) || ""
+  }
   const PIECES = [
     { k: "long", l: "Long form" },
     { k: "intro", l: "intro" },
@@ -2075,7 +2103,7 @@
         total: keys.length,
         done: keys.filter((k) => cells[k].every(isDone)).length,
         todo: (stories[st.slug] || {}).todo || [],
-        page: (stories[st.slug] || {}).page || "",
+        page: (stories[st.slug] || {}).page || pageFor(st.name) || "",
       })
     }
     list.sort((a, b) => a.first.localeCompare(b.first))

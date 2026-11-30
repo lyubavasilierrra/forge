@@ -23,9 +23,15 @@ Talk to Lyuba in Russian, plainly, without jargon. Files, commits and docs stay 
    `script` (the exact text per language and part: long, 1, 2, quiz, titles) and `publish` (one
    row per piece and platform, status uploaded/scheduled/live). Shapes and a recipe are in that
    README section. Keep it current as you go; new videos or covers are a republish that only adds
-   files, followed by a `story` write pointing at them. Publish rows go live from the README
-   "LIVE LINKS" block that Publishing writes:
-   `LIVE <YYYY-MM-DD HH:MM Kyiv> | <EN/RU> | <piece> | <platform> | <url or "no link">`.
+   files, followed by a `story` write pointing at them. This session publishes its own story
+   (skill `dbp-publishing`, Lyuba Nov 30) and writes the publish rows itself, right after each
+   piece is scheduled and again when it goes live, with a README line each time:
+   `SCHEDULED|LIVE <YYYY-MM-DD HH:MM Kyiv> | <EN/RU> | <piece> | <platform> | <url or "no link">`.
+   The Calendar session still owns the calendar `posts` rows: message it each scheduled piece
+   (story, cut, platforms, status, date/time, title, link, file path). Post-live steps (pinned
+   comment, Related video, LIVE lines) run from a one-time check-in at each go-live time.
+   Your copy of the skill with the channel values filled in is ~/.claude/skills/dbp-publishing
+   (team values in its references/team-setup.md; the repo copy in team-skills/ stays blank).
    Previews and notes for approval go on this page (Video and Shorts tabs have timed notes);
    rule 10's calendar upload is no longer needed once the story page exists.
 2. A JESUS-film (1979) story is built the way the JESUS version of Bartimaeus was built (folder
@@ -55,8 +61,8 @@ Talk to Lyuba in Russian, plainly, without jargon. Files, commits and docs stay 
    - where the two scripts are;
    - the closing verse you picked (no options; she asks if she wants another);
    - anything you were unsure about.
-     Do not ask "should I continue?". After her approval everything runs on its own, in this same session (Lyuba, 2026-10-31): voice and render, the three covers, the captions, and READY TO PUBLISH to the Publishing session once she approves the video and cover; then the Shorts she approved. Ask her only for approvals.
-6. Calendar rows this story owns (added by the Calendar session, 2026-10-22): query the content calendar (ArtifactData query, url https://claude.ai/artifact/BUdriP79dkGFDPR89MY1dt, collection "posts", where story == <this story>) and add every planned row to README.txt as a to-do list. Since Nov 10, 2026 Community posts follow a fixed rotation, one of each per week, YouTube EN + RU only, 10:00 Kyiv: Tue = post-verse (the key BSB verse of the latest long form on a film frame, reuse the verse card; short caption, no "watch the video"), Thu = post-quiz (YouTube Quiz post: one Bible-knowledge question about the story, 3 answers, the explanation may point to the long video), Sat = post-amen (one short promise line from the reflection addressed to the viewer, big text on an image; caption ends "Type Amen" / «Напишите «Аминь»»). The calendar assigns each post to the latest long form before it, so a story may own one or two of them. No polls with personal questions, no long texts, no "new video" announcements. This session makes the post (text + image, EN + RU) with its captions file, logs it as READY TO PUBLISH, and Publishing posts or schedules it (Saturday posts are scheduled by Friday). Do not make it before the script is approved.
+     Do not ask "should I continue?". After her approval everything runs on its own, in this same session (Lyuba, 2026-10-31): voice and render, the three covers, the captions, and, once she approves the video and covers, publishing them yourself with the `dbp-publishing` skill (Lyuba, Nov 30: no hand-off to a separate Publishing session); then the Shorts she approved, published the same way. Ask her only for approvals.
+6. Calendar rows this story owns (added by the Calendar session, 2026-10-22): query the content calendar (ArtifactData query, url https://claude.ai/artifact/BUdriP79dkGFDPR89MY1dt, collection "posts", where story == <this story>) and add every planned row to README.txt as a to-do list. Since Nov 10, 2026 Community posts follow a fixed rotation, one of each per week, YouTube EN + RU only, 10:00 Kyiv: Tue = post-verse (the key BSB verse of the latest long form on a film frame, reuse the verse card; short caption, no "watch the video"), Thu = post-quiz (YouTube Quiz post: one Bible-knowledge question about the story, 3 answers, the explanation may point to the long video), Sat = post-amen (one short promise line from the reflection addressed to the viewer, big text on an image; caption ends "Type Amen" / «Напишите «Аминь»»). The calendar assigns each post to the latest long form before it, so a story may own one or two of them. No polls with personal questions, no long texts, no "new video" announcements. This session makes the post (text + image, EN + RU) with its captions file, and schedules it with the `dbp-publishing` skill once she approves it (Saturday posts are scheduled by Friday). Do not make it before the script is approved.
 
 7. Open decisions on the content page: whenever you wait on Lyuba (script approval, verse choice, topic choice, cover approval, opening/closing lines), write it into the calendar's `stories` collection, doc id = slug of the story (e.g. "lost-sheep"): { todo: [{ piece, lang, stage, text, options, link }] } — recipe in docs/content-calendar/README.md, section "Content view and open decisions". Remove items once she has decided. This is the only collection a story session writes.
 
@@ -100,7 +106,7 @@ comment thread.
 
 13. Shorts of one story must not repeat each other (Lyuba via Analytics, 2026-11-12; checked step, not a note):
     - Each Short of the story asks its own question from its own angle. Before you send the Shorts to Lyuba or to
-      Publishing, put the titles and the first description line of all this story's Shorts side by side, EN and RU
+      scheduling, put the titles and the first description line of all this story's Shorts side by side, EN and RU
       separately. If two ask the same question or share the main words, rewrite the later one (title + first line)
       before it goes on. Why: Nov 9-11 RU posted three Friend at Midnight Shorts with the same question; the first got
       1,843 views, the next two 15 and 20 (YouTube showed them to ~10 people and stopped).

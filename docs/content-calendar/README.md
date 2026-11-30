@@ -267,7 +267,8 @@ resending the whole field.
 ```
 
 A row can be written as `planned` as soon as the slot is known (no check, "Planned · <date>"). Left green check: uploaded, scheduled or live. The Path card for Publish is never done while an earlier step is still open. Right: a clock while `scheduled`, a link button when `live` with
-a URL, nothing when `live` without one. When Publishing adds a line to the README "LIVE LINKS"
+a URL, nothing when `live` without one. The story session writes these rows itself while it
+publishes (skill `dbp-publishing`, since 2026-11-30). For each line it adds to the README "LIVE LINKS"
 block, `LIVE <YYYY-MM-DD HH:MM Kyiv> | <EN/RU> | <piece> | <platform> | <url or "no link">`,
 update the matching row: `status: "live"`, `date`/`time` from the line, `lang` lowercased,
 `url` from the line (or `""` for "no link"). Piece tokens map to labels: `long` → "Long

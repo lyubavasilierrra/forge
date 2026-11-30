@@ -144,3 +144,20 @@ comment thread.
       Seventy-Two had to be redone because of it.
     - Classic (spoken opening first) or film-first: follow the story's calendar note, or ask Lyuba via the Calendar
       session.
+
+17. December Shorts set and the SHORT DEVOTIONAL (Lyuba, Nov 30; rules from Analytics):
+    - From Dec 8 every channel posts one Short a day, and two Shorts of one story never fall on neighbouring days.
+      A Tuesday story gets 4 Shorts: reflection, film-scene, a short devotional (Sunday) and an insight Short.
+      A Friday story gets 3 Shorts: reflection, film-scene and insight. The calendar rows give each date.
+    - The short devotional goes out weekly on both channels (RU, EN, plus the EN version on FB+IG). It condenses the
+      whole devotional into one vertical video, 1-2 min, aiming for about 60 s. First test: RU Fig Tree, Nov 25:
+      71% stayed to watch, against 50-56% for regular RU Shorts. But reach stopped after day one, and only 16% saw the end.
+      1. The opening hook is 3-5 s, as in Fig Tree.
+      2. The film reading is 20-25 s, key verses only.
+      3. Then one thought, about 20 s. A longer explanation is where viewers left (~0:57).
+      4. End on the main question that the title promises, and make it the very last thing on screen. The last card
+         can carry the question. Put no extra verse quote or "ask yourself" card after it: Fig Tree ran 40 s past the
+         question and lost more than half of the viewers who reached it.
+      5. No "the parable ends" style line before the real end. The second dip came exactly there (~1:12).
+    - Analytics compares these with regular Shorts (views, share of viewers reaching the question, subscribers,
+      comments) and gives a verdict after a month.

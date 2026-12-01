@@ -1305,6 +1305,13 @@
         background: transparent;
         transition: background 0.2s;
       }
+      /* Lyuba, Dec 1: once the tab row sticks to the top while scrolling, it gets a strong blur
+         behind it, so the page scrolling underneath does not show through */
+      .tabs.stuck {
+        background: color-mix(in srgb, var(--bg) 55%, transparent);
+        -webkit-backdrop-filter: blur(18px) saturate(1.2);
+        backdrop-filter: blur(18px) saturate(1.2);
+      }
       /* Lyuba, Nov 27: the tab row and its line run the full width of the screen, edge to edge */
       .tabs {
         max-width: none;
@@ -2812,6 +2819,18 @@
         lastKind = split(l)[0]
         LANG = l
         document.body.classList.toggle("onPath", split(l)[0] === "path")
+        if (!window.__tabsWatch) {
+          window.__tabsWatch = true
+          const t = document.querySelector(".tabs")
+          const check = () =>
+            t &&
+            t.classList.toggle(
+              "stuck",
+              window.scrollY > 0 && t.getBoundingClientRect().top <= 0.5,
+            )
+          window.addEventListener("scroll", check, { passive: true })
+          check()
+        }
         try {
           localStorage.setItem("ph-lang", l)
         } catch (e) {}

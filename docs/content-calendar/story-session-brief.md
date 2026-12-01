@@ -159,5 +159,8 @@ comment thread.
          can carry the question. Put no extra verse quote or "ask yourself" card after it: Fig Tree ran 40 s past the
          question and lost more than half of the viewers who reached it.
       5. No "the parable ends" style line before the real end. The second dip came exactly there (~1:12).
+      6. The title opens with the call to subscribe, then the question (Lyuba, Dec 1: the Shorts feed shows only
+         the first line). RU «Подпишись на Евангелие дня! <question> | Луки N», EN "Subscribe for Your Daily Gospel!
+         <Question> | Luke N". The question stays in the title for search.
     - Analytics compares these with regular Shorts (views, share of viewers reaching the question, subscribers,
       comments) and gives a verdict after a month.

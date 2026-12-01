@@ -1620,6 +1620,7 @@
             <button data-p="long" type="button">Long</button
             ><button data-p="1" type="button">Short 1</button
             ><button data-p="2" type="button">Short 2</button
+            ><button data-p="3" type="button">Short 3</button
             ><button data-p="quiz" type="button">Post</button
             ><button data-p="titles" type="button">Titles</button>
           </div>
@@ -2427,6 +2428,7 @@
         ["long", "Long"],
         ["1", "Short 1"],
         ["2", "Short 2"],
+        ["3", "Short 3"],
         ["quiz", "Post"],
         ["titles", "Titles"],
       ]
@@ -2441,6 +2443,8 @@
           const def = (PARTS.find(([k]) => k === b.dataset.p) || [])[1]
           b.textContent =
             (doc && typeof doc.label === "string" && doc.label.trim()) || def
+          // Short 3 (insight Shorts, short devotionals; Dec 1) shows only when the story has one
+          if (b.dataset.p === "3") b.hidden = !doc && shorts().length < 3
         })
         document
           .querySelectorAll("[data-p]")
@@ -2457,7 +2461,7 @@
                 : "Short " + PART + (sh ? " · " + (sh.label || sh.key) : "")
         // A Short's heading is its format as a chip ("Film scene"); "Short N" is already in the switcher
         // (Lyuba, Nov 26). Long, Quiz and Titles keep a plain heading.
-        const isShortPart = PART === "1" || PART === "2"
+        const isShortPart = PART === "1" || PART === "2" || PART === "3"
         const fmt =
           (d &&
             typeof d.title === "string" &&

@@ -44,13 +44,15 @@
       :root {
         --bg: #15100e;
         --panel: #1b1412;
-        --line: #2f2420;
+        /* Lyuba, Nov 28: lines and outlines are a see-through light, so switchers, the tab line
+           and frames stay visible on the blurred picture; quiet text a little lighter too */
+        --line: rgba(246, 236, 226, 0.17);
         --fg: #f6ece2;
         /* script text: softer than --fg so long reading does not glare (Lyuba, Nov 27) */
         --script: #dccfc2;
         --soft: #d9cbbf;
-        --muted: #9c8a7f;
-        --hover: #2a201c;
+        --muted: #b1a194;
+        --hover: rgba(246, 236, 226, 0.08);
         --flame: #e2583a;
         --gold: #efd08a;
         --gold-soft: #3a2c1c;
@@ -75,7 +77,7 @@
         line-height: 1.45;
         padding-left: max(16px, env(safe-area-inset-left, 0px));
         padding-right: max(16px, env(safe-area-inset-right, 0px));
-        padding-block: 20px 40px;
+        padding-block: 8px 40px;
       }
       .wrap {
         max-width: 1280px;
@@ -177,10 +179,14 @@
         padding: 0;
         border: 0;
         border-radius: 8px;
-        color: var(--muted);
+        /* Lyuba, Nov 28: orange, like the calendar link */
+        color: #f0975a;
         display: grid;
         place-items: center;
         flex: none;
+      }
+      .tabs .ovb:hover {
+        color: #f6b384;
       }
       .tabs .ovb svg {
         width: 18px;
@@ -196,6 +202,9 @@
         flex: 1;
         min-width: 0;
         overflow-x: auto;
+        /* Lyuba, Nov 28: the tab row scrolls sideways only, never up and down */
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
       }
@@ -214,6 +223,21 @@
         background: var(--flame);
         margin-left: 6px;
         vertical-align: 2px;
+        /* Lyuba, Nov 28: the waits-for-you dot pulses */
+        animation: attPulse 1.6s ease-out infinite;
+      }
+      @keyframes attPulse {
+        0% {
+          box-shadow: 0 0 0 0 color-mix(in srgb, var(--flame) 70%, transparent);
+        }
+        100% {
+          box-shadow: 0 0 0 6px transparent;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .att::after {
+          animation: none;
+        }
       }
       #shortSeg {
         align-self: center;
@@ -477,208 +501,622 @@
       .wrap.isWide .side {
         display: none;
       }
+      /* Lyuba, Nov 28: the overview is a bento grid. Each tile has the shape of what it holds:
+         script = an A4 page, covers = 16:9 with the other covers stacked behind, long video = 16:9,
+         Shorts = 9:16 with the other Shorts stacked behind, community post = square, publish = a strip.
+         Not started: the plain card as before. Made by the bot, not yet approved: the picture shows
+         see-through. Approved: the picture is solid. */
       #path {
-        --card: #1b1412;
-        --ok: #7fd08a;
-        --ink: var(--fg);
-        max-width: 560px;
-        margin: 8px auto 0;
+        container-type: inline-size;
+        max-width: 900px;
         width: 100%;
+        /* Lyuba, Nov 30: less space above the overview */
+        margin: 8px auto 0;
         box-sizing: border-box;
+      }
+      #path .bento {
+        /* Lyuba, Nov 28: Script left with Long video and Covers stacked to its right;
+           Shorts below Script with Community post and Publish to its right.
+           --R is the width of the right column. */
+        /* Lyuba, Nov 28: Community post and Publish left, Shorts right and smaller.
+           Columns: c1 = Script, c2 + c3 = Long video / Covers; c1 + c2 = Post / Publish, c3 = Shorts.
+           --W is the width left after the two gaps. */
+        --W: calc(100cqw - 24px);
+        --R: calc(var(--W) * 0.557 + 12px);
         list-style: none;
+        margin: 0;
         padding: 0;
         display: grid;
-        gap: 18px;
-        .flow {
-          list-style: none;
-          margin: 0;
-          padding: 0;
-          display: grid;
-          gap: 18px;
-        }
-        .step {
-          --tint: var(--muted);
-          display: grid;
-          grid-template-columns: 44px minmax(0, 1fr) 44px;
-          align-items: center;
-          column-gap: 14px;
-          padding: 14px 16px;
-          border-radius: 12px;
-          position: relative;
-          /* Lyuba, Nov 27: outlined cards in warm, muted step colours with a soft glow,
-             see-through so the header picture shows through */
-          border: 1px solid color-mix(in srgb, var(--tint) 38%, transparent);
-          box-shadow: 0 0 8px -4px
-            color-mix(in srgb, var(--tint) 20%, transparent);
-          background: color-mix(in srgb, var(--card) 45%, transparent);
-          -webkit-backdrop-filter: blur(8px);
-          backdrop-filter: blur(8px);
-        }
-        .step:not(:last-child)::after {
-          content: "";
-          position: absolute;
-          left: 37px;
-          top: 100%;
-          height: 18px;
-          border-left: 2px dashed var(--line);
-        }
-        .bot svg {
-          width: 44px;
-          height: 30px;
-          display: block;
-        }
-        .mid {
-          display: grid;
-          gap: 4px;
-        }
-        .line {
-          color: var(--muted);
-          font-size: 13px;
-          margin-bottom: 6px;
-        }
-        .step.wait .line {
-          color: var(--tint);
-        }
-        /* Lyuba, Nov 27: your-review cards are as quiet as the done ones (same border
-           and glow as every step), only the tint is orange */
-        /* Steps after an unapproved script: empty containers, only a hint that more comes */
-        .step.ghost {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr);
-          justify-items: start;
-          align-content: start;
-          min-height: 76px;
-          box-sizing: border-box;
-          background: transparent;
-          border-style: dashed;
-          padding: 22px 16px 0 74px;
-        }
-        .step.ghost .gname {
-          font-weight: 600;
-          font-size: 16px;
-          color: var(--fg);
-          opacity: 0.32;
-        }
-        .step.ghost i {
-          display: block;
-          height: 6px;
-          width: 62%;
-          margin-top: 12px;
-          border-radius: 3px;
-          background: var(--line);
-          opacity: 0.45;
-        }
-        .name .ok {
-          color: var(--ok);
-          display: inline-grid;
-        }
-        .name .ok svg {
-          width: 15px;
-          height: 15px;
-        }
-        .prog {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) 20px;
+        gap: 12px;
+        /* Lyuba, Nov 30: Shorts about as wide as the Script page (0.44 of the width, still 9:16);
+           Community post becomes a square and Publish takes the rest of the Shorts height */
+        grid-template-columns: 0.443fr 0.117fr 0.44fr;
+        grid-template-rows:
+          calc(var(--R) * 0.5625) calc(var(--R) * 0.5625)
+          calc(var(--W) * 0.56 - 28px) calc(var(--W) * 0.2222 + 16px);
+        grid-template-areas:
+          "script long long"
+          "script cover cover"
+          "post post shorts"
+          "pub pub shorts";
+      }
+      @container (max-width: 620px) {
+        #path .bento {
           gap: 10px;
-          align-items: center;
         }
-        .name {
-          font-weight: 600;
-          font-size: 16px;
-          display: flex;
-          justify-content: flex-start;
-          gap: 6px;
-          align-items: center;
+      }
+      #path .tile {
+        --tint: #8a7a70;
+        --S: 4px;
+        position: relative;
+        min-width: 0;
+        min-height: 0;
+      }
+      #path .tile[data-id="script"] {
+        grid-area: script;
+      }
+      #path .tile[data-id="cover"] {
+        grid-area: cover;
+      }
+      #path .tile[data-id="long"] {
+        grid-area: long;
+      }
+      #path .tile[data-id="shorts"] {
+        grid-area: shorts;
+      }
+      #path .tile[data-id="post"] {
+        grid-area: post;
+      }
+      #path .tile[data-id="pub"] {
+        grid-area: pub;
+      }
+      #path .tbtn {
+        all: unset;
+        box-sizing: border-box;
+        display: block;
+        position: relative;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        border-radius: 12px;
+      }
+      #path .tbtn:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+      #path .layer {
+        position: absolute;
+        box-sizing: border-box;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid color-mix(in srgb, var(--tint) 45%, transparent);
+        background: color-mix(in srgb, #1b1412 55%, transparent);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 0 8px -4px
+          color-mix(in srgb, var(--tint) 25%, transparent);
+        transition: transform 0.2s;
+      }
+      #path .layer.back {
+        background: #1b1412;
+        filter: brightness(0.7);
+      }
+      #path .tile.todo .layer {
+        border-color: var(--line);
+        box-shadow: none;
+      }
+      #path .tbtn:hover .layer.front {
+        transform: translateY(-2px);
+      }
+      #path .layer > img,
+      #path .layer > video,
+      #path .layer > .paper,
+      #path .layer > .quiz {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      #path .gen {
+        opacity: 0.42;
+      }
+      #path .ok {
+        opacity: 1;
+      }
+      #path .glyph {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: var(--line);
+      }
+      #path .glyph svg {
+        width: 28%;
+        max-width: 54px;
+        height: auto;
+      }
+      /* script: a page of text */
+      #path .paper {
+        box-sizing: border-box;
+        background: transparent;
+        color: color-mix(in srgb, var(--script) 72%, transparent);
+        padding: 9% 10%;
+        font: 400 10px/1.55 var(--serif);
+        overflow: hidden;
+        white-space: pre-wrap;
+        -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 92%);
+        mask-image: linear-gradient(180deg, #000 55%, transparent 92%);
+      }
+      #path .paper b {
+        display: block;
+        font: 600 10px/1.3 var(--sans);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        color: var(--muted);
+      }
+      #path .skel {
+        position: absolute;
+        inset: 12% 12% auto;
+        display: grid;
+        gap: 9px;
+      }
+      #path .skel i {
+        display: block;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--line);
+        opacity: 0.6;
+      }
+      #path .skel i:nth-child(3n + 2) {
+        width: 86%;
+      }
+      #path .skel i:nth-child(3n) {
+        width: 64%;
+      }
+      /* community post: the quiz itself */
+      #path .quiz {
+        box-sizing: border-box;
+        padding: 10% 10% 34%;
+        display: flex;
+        flex-direction: column;
+        gap: max(6px, calc(var(--R) * 0.02));
+        overflow: hidden;
+      }
+      #path .quiz p {
+        margin: 0;
+        font: 400 max(12px, calc(var(--R) * 0.042)) / 1.35 var(--serif);
+        color: var(--fg);
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      /* Lyuba, Nov 28: a quiz reads as a poll: a Quiz chip, then the answers as radio rows
+         with their text, so nothing looks like a progress bar */
+      #path .quiz .qchip {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--fg) 10%, transparent);
+        font: 600 11px/1.3 var(--sans);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--soft);
+      }
+      #path .quiz .qchip svg {
+        width: 13px;
+        height: 13px;
+      }
+      #path .quiz .opt {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+        font: 400 max(11px, calc(var(--R) * 0.028)) / 1.3 var(--sans);
+        color: var(--soft);
+      }
+      #path .quiz .opt b {
+        flex: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        box-sizing: border-box;
+        border: 1.5px solid color-mix(in srgb, var(--fg) 45%, transparent);
+      }
+      #path .quiz .opt.right b {
+        border-color: #86b88f;
+        background: radial-gradient(circle, #86b88f 0 3.5px, transparent 4px);
+      }
+      #path .quiz .opt span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* the label sits on the front picture */
+      #path .lab {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 28px 12px 10px;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(21, 16, 14, 0.78) 45%,
+          rgba(21, 16, 14, 0.92)
+        );
+        display: grid;
+        gap: 2px;
+        text-align: left;
+      }
+      #path .name {
+        font: 600 15px/1.2 var(--sans);
+        color: var(--fg);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      /* Lyuba, Nov 30: a step left out of this story (skip): dashed, quiet, with the reason in words */
+      #path .tile.skip .layer {
+        border-style: dashed;
+        border-color: var(--line);
+        background: transparent;
+        box-shadow: none;
+      }
+      #path .tile.skip .name {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      #path .tile.skip .line {
+        white-space: normal;
+        font-weight: 400;
+      }
+      #path .tile.skip .sign {
+        background: rgba(21, 16, 14, 0.8);
+        border: 1.5px dashed var(--muted);
+        color: var(--muted);
+        box-shadow: none;
+      }
+      #path .tile.todo .name {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      #path .line {
+        font-size: 12.5px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #path .tile.wait .line,
+      #path .tile.stuck .line {
+        color: var(--tint);
+      }
+      /* publish: a timeline of what goes out */
+      #path .tile[data-id="pub"] .layer {
+        position: relative;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 16px;
+        height: 100%;
+        padding-right: 40px;
+        align-items: center;
+        min-height: 0;
+      }
+      #path .tile[data-id="pub"] .lab {
+        position: static;
+        background: none;
+        padding: 12px 16px;
+      }
+      /* Lyuba, Nov 30: Publish is taller, its title above the bar with more space between them */
+      #path .tile[data-id="pub"] .layer.front {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: center;
+        row-gap: 18px;
+        padding: 0 18px;
+      }
+      #path .tile[data-id="pub"] .layer.front .lab {
+        padding: 0;
+      }
+      #path .tline {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 14px 18px 12px 4px;
+        overflow: hidden;
+      }
+      #path .tline::before {
+        content: "";
+        position: absolute;
+        left: 4px;
+        right: 18px;
+        top: 21px;
+        border-top: 1px dashed var(--line);
+      }
+      #path .tline .node {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        min-width: 0;
+        flex: 1 1 0;
+      }
+      #path .tline .node i {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 1.5px solid var(--muted);
+        background: var(--bg);
+        box-sizing: border-box;
+      }
+      #path .tline .node.out i {
+        background: #86b88f;
+        border-color: #86b88f;
+      }
+      #path .tline .node.sched i {
+        background: color-mix(in srgb, #86b88f 45%, transparent);
+        border-color: #86b88f;
+      }
+      #path .tline .node.empty i {
+        border-color: var(--line);
+      }
+      #path .tline .node small {
+        font-size: 11px;
+        line-height: 1.25;
+        color: var(--muted);
+        text-align: center;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      @container (max-width: 620px) {
+        #path .tile[data-id="pub"] .layer {
+          grid-template-columns: minmax(0, 1fr);
+          align-content: center;
+          row-gap: 8px;
+          padding: 0 14px;
         }
-        .name b {
-          font: 500 12px var(--sans);
-          color: var(--muted);
-          font-variant-numeric: tabular-nums;
+        #path .tile[data-id="pub"] .lab {
+          padding: 0;
         }
-        .bar {
-          height: 6px;
-          border-radius: 3px;
-          background: var(--line);
-          overflow: hidden;
+        #path .name {
+          font-size: 14px;
         }
-        .bar i {
-          display: block;
-          height: 100%;
-          background: var(--tint);
-          border-radius: 3px;
+      }
+      #path .pbar {
+        display: flex;
+        gap: 4px;
+        min-width: 0;
+      }
+      #path .pbar i {
+        flex: 1 1 0;
+        height: 8px;
+        border-radius: 4px;
+        background: var(--line);
+      }
+      #path .pbar i.sched {
+        background: color-mix(in srgb, #86b88f 45%, transparent);
+      }
+      #path .pbar i.out {
+        background: #86b88f;
+      }
+      html,
+      body {
+        background:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+            repeat,
+          var(--bg);
+      }
+      #toast {
+        position: fixed;
+        z-index: 50;
+        top: calc(env(safe-area-inset-top, 0px) + 16px);
+        right: max(16px, env(safe-area-inset-right, 0px));
+        max-width: min(380px, calc(100vw - 32px));
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: start;
+        padding: 14px 12px 14px 16px;
+        border-radius: 12px;
+        background: rgba(27, 20, 18, 0.92);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border: 1px solid color-mix(in srgb, #d2553e 55%, transparent);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        animation: toastIn 0.25s ease-out;
+      }
+      #toast .tdot {
+        width: 10px;
+        height: 10px;
+        margin-top: 5px;
+        border-radius: 50%;
+        background: #d2553e;
+      }
+      #toast b {
+        display: block;
+        font: 600 14px/1.3 var(--sans);
+        color: var(--fg);
+      }
+      #toast p {
+        margin: 3px 0 0;
+        font: 400 13px/1.45 var(--sans);
+        color: var(--soft);
+      }
+      #toast button {
+        all: unset;
+        cursor: pointer;
+        width: 24px;
+        height: 24px;
+        display: grid;
+        place-items: center;
+        border-radius: 6px;
+        color: var(--muted);
+      }
+      #toast button:hover {
+        color: var(--fg);
+        background: var(--hover);
+      }
+      #toast button svg {
+        width: 14px;
+        height: 14px;
+      }
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
         }
-        .go {
-          width: 44px;
-          height: 44px;
-          border-radius: 10px;
-          border: 0;
-          color: var(--soft);
-          position: relative;
-          display: grid;
-          place-items: center;
-          text-decoration: none;
-          box-sizing: border-box;
+      }
+      /* generating: dots like an image being made, with a slow light wave */
+      #path .dots {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image: radial-gradient(
+          circle,
+          rgba(246, 236, 226, 0.1) 0.6px,
+          transparent 1px
+        );
+        background-size: 7px 7px;
+      }
+      #path .dots i {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          circle,
+          rgba(255, 236, 200, 0.45) 0.7px,
+          transparent 1.2px
+        );
+        background-size: 7px 7px;
+        -webkit-mask-image: linear-gradient(
+          115deg,
+          transparent 30%,
+          #000 45%,
+          #000 55%,
+          transparent 70%
+        );
+        mask-image: linear-gradient(
+          115deg,
+          transparent 30%,
+          #000 45%,
+          #000 55%,
+          transparent 70%
+        );
+        -webkit-mask-size: 300% 100%;
+        mask-size: 300% 100%;
+        animation: dotWave 2.4s linear infinite;
+      }
+      @keyframes dotWave {
+        from {
+          -webkit-mask-position: 100% 0;
+          mask-position: 100% 0;
         }
-        .go:hover {
-          background: var(--hover);
-          border-color: var(--soft);
+        to {
+          -webkit-mask-position: 0% 0;
+          mask-position: 0% 0;
         }
-        .go .ar {
-          position: absolute;
-          top: 3px;
-          right: 3px;
-          width: 10px;
-          height: 10px;
-          color: var(--muted);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #path .dots i {
+          animation: none;
+          opacity: 0.4;
         }
-        .go:hover .ar,
-        .step.wait .go .ar {
-          color: inherit;
+      }
+      /* locked: steps after an unapproved script are empty dashed shapes */
+      #path .tile.locked .layer,
+      #path .tile.locked .layer.back {
+        border-style: dashed;
+        border-color: var(--line);
+        background: transparent;
+        filter: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: none;
+      }
+      #path .tile.locked .tbtn {
+        cursor: default;
+      }
+      #path .tile.locked .lab {
+        background: none;
+      }
+      #path .tile.locked .name {
+        color: var(--fg);
+        opacity: 0.32;
+      }
+      #path .sign {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 2;
+        display: inline-grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        box-sizing: border-box;
+        color: #1a0f0d;
+        background: var(--tint);
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+      }
+      #path .sign svg {
+        width: 15px;
+        height: 15px;
+      }
+      #path .tile.stuck .sign {
+        background: rgba(21, 16, 14, 0.8);
+        border: 1.5px solid var(--tint);
+      }
+      #path .tile.todo .sign {
+        background: rgba(21, 16, 14, 0.8);
+        border: 1.5px dashed var(--muted);
+        color: var(--muted);
+        box-shadow: none;
+      }
+      #path .tile.todo .sign svg {
+        width: 14px;
+        height: 14px;
+      }
+      /* Lyuba, Nov 29: the review sign pulses softly; the review tile's orange frame is brighter */
+      #path .tile.wait .sign {
+        animation: signPulse 1.8s ease-out infinite;
+      }
+      @keyframes signPulse {
+        0% {
+          box-shadow:
+            0 1px 6px rgba(0, 0, 0, 0.45),
+            0 0 0 0 color-mix(in srgb, var(--tint) 60%, transparent);
         }
-        .mark {
-          display: grid;
-          place-items: center;
-          color: var(--muted);
-          width: 20px;
-          height: 20px;
+        100% {
+          box-shadow:
+            0 1px 6px rgba(0, 0, 0, 0.45),
+            0 0 0 8px transparent;
         }
-        .mark svg {
-          width: 18px;
-          height: 18px;
+      }
+      #path .tile.wait .layer.front {
+        border-color: color-mix(in srgb, var(--tint) 90%, transparent);
+        box-shadow: 0 0 14px -3px
+          color-mix(in srgb, var(--tint) 55%, transparent);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #path .tile.wait .sign {
+          animation: none;
         }
-        .step.done .mark {
-          color: var(--ok);
-        }
-        .step.wait .mark i,
-        .step.work .mark i {
-          width: 12px;
-          height: 12px;
-          border-radius: 50%;
-          background: var(--tint);
-          display: block;
-        }
-        .step.wait .mark i {
-          background: var(--tint);
-          box-shadow: 0 0 0 4px color-mix(in srgb, var(--tint) 25%, transparent);
-        }
-        .step.todo {
-          background: color-mix(in srgb, var(--card) 45%, transparent);
-          border-color: var(--line);
-          box-shadow: none;
-        }
-        .step.todo .name {
-          color: var(--muted);
-          font-weight: 500;
-        }
-        @media (max-width: 420px) {
-          .step {
-            column-gap: 10px;
-            padding: 12px;
-          }
-          .step:not(:last-child)::after {
-            left: 33px;
-          }
-        }
+      }
+      #path .sign .pulse {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--tint);
+        animation: pulseDot 1.6s ease-out infinite;
       }
       #path[hidden] {
         display: none;
@@ -754,6 +1192,34 @@
         display: flex;
         flex-direction: column;
         gap: 8px;
+      }
+      .alert {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: color-mix(in srgb, #d2553e 12%, rgba(27, 20, 18, 0.85));
+        border: 1px solid color-mix(in srgb, #d2553e 50%, transparent);
+        margin-bottom: 4px;
+      }
+      .alert .tdot {
+        width: 10px;
+        height: 10px;
+        margin-top: 5px;
+        border-radius: 50%;
+        background: #d2553e;
+      }
+      .alert b {
+        display: block;
+        font: 600 14px/1.3 var(--sans);
+        color: var(--fg);
+      }
+      .alert p {
+        margin: 3px 0 0;
+        font: 400 13px/1.45 var(--sans);
+        color: var(--soft);
       }
       .side {
         min-width: 0;
@@ -1236,26 +1702,39 @@
         padding: 14px 16px;
       }
       /* Lyuba, Nov 27: a film frame behind the header that dissolves into the page */
+      /* Lyuba, Nov 28: the film frame is back as a strongly blurred, grainy background
+         behind the whole page */
       .heroimg {
-        position: absolute;
-        inset: 0 0 auto 0;
-        height: 360px;
+        position: fixed;
+        inset: 0;
         z-index: 0;
         pointer-events: none;
-        background: var(--hero) right 30% / cover no-repeat;
-        -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
-        mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+        overflow: hidden;
+      }
+      .heroimg::before {
+        content: "";
+        position: absolute;
+        inset: -80px;
+        background: var(--hero) center / cover no-repeat;
+        filter: blur(48px) saturate(1.1);
+        opacity: 0.4;
       }
       .heroimg::after {
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(
-          90deg,
-          rgba(21, 16, 14, 0.85) 0%,
-          rgba(21, 16, 14, 0.35) 55%,
-          rgba(21, 16, 14, 0.1) 100%
-        );
+        background:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+            repeat,
+          linear-gradient(
+            180deg,
+            rgba(21, 16, 14, 0.55) 0%,
+            rgba(21, 16, 14, 0.82) 100%
+          );
+      }
+      .wrap {
+        position: relative;
+        z-index: 1;
       }
       .head {
         position: relative;
@@ -1277,16 +1756,35 @@
         font-weight: 400;
         text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
       }
-      /* Lyuba, Nov 27: the calendar icon sits above the title; Nov 30: 28px between the series line and the title */
+      /* Lyuba, Nov 27: the calendar icon sits above the title (Lyuba, Nov 27) */
       .ttl {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
+        /* Lyuba, Nov 30: a bit more air between the series line and the title */
         gap: 28px;
+      }
+      .head .sub {
+        margin-top: 14px;
       }
       .ttl .calb {
         order: -1;
         color: #f0975a;
+      }
+      /* Lyuba, Nov 28: the series name sits beside the calendar icon above the title */
+      .ttl .calb:has(.series:not(:empty)) {
+        width: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 10px 0 6px;
+        margin-left: -6px;
+        text-decoration: none;
+      }
+      .ttl .calb .series {
+        font: 600 12px/1 var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
       }
       .ttl .calb:hover {
         color: #f6b384;
@@ -1557,6 +2055,7 @@
             >
               <rect x="3" y="4.5" width="14" height="12.5" rx="2" />
               <path d="M3 8.5h14M7 2.5v3.5M13 2.5v3.5" /></svg
+            ><span class="series" id="series"></span
           ></a>
         </div>
         <p class="sub" id="storySub" hidden></p>
@@ -1591,9 +2090,11 @@
           stroke-linejoin="round"
           aria-hidden="true"
         >
-          <circle cx="5" cy="4.5" r="1.8" />
-          <circle cx="5" cy="15.5" r="1.8" />
-          <path d="M5 6.3v7.4M9.5 4.5h7M9.5 10h7M9.5 15.5h7" />
+          <rect x="2.5" y="2.5" width="6" height="8" rx="1.3" />
+          <rect x="10.5" y="2.5" width="7" height="3.2" rx="1.1" />
+          <rect x="10.5" y="7.3" width="7" height="3.2" rx="1.1" />
+          <rect x="2.5" y="12.5" width="8.5" height="5" rx="1.3" />
+          <rect x="13" y="12.5" width="4.5" height="5" rx="1.3" />
         </svg>
       </button>
       <div class="kinds" role="group" aria-label="Step">
@@ -1607,6 +2108,13 @@
     </nav>
     <div class="wrap">
       <section class="stage" aria-label="Video">
+        <div class="alert" id="alert" role="alert" hidden>
+          <i class="tdot"></i>
+          <div>
+            <b></b>
+            <p></p>
+          </div>
+        </div>
         <div
           class="seg"
           id="shortSeg"
@@ -1614,7 +2122,7 @@
           aria-label="Short"
           hidden
         ></div>
-        <ol class="flow" id="path" hidden></ol>
+        <div id="path" hidden><ol class="bento" aria-label="Steps"></ol></div>
         <section class="sheet" id="script" hidden>
           <div class="seg" id="partSeg" role="group" aria-label="Script part">
             <button data-p="long" type="button">Long</button
@@ -2169,122 +2677,336 @@
               sd && typeof sd.problem === "string" && sd.problem
                 ? sd.problem
                 : ""
+            // Lyuba, Nov 30: a step doc may carry skip: "<why>" (e.g. no community post for this story);
+            // the tile then says so in words instead of looking unstarted
+            const skip =
+              sd && typeof sd.skip === "string" && sd.skip ? sd.skip : ""
+            if (skip) return { S, pct: 0, line: skip, state: "skip" }
             const state = problem
               ? "stuck"
               : waits
                 ? "wait"
-                : t > 0 && d === t
-                  ? "done"
-                  : d > 0 || prevDone
-                    ? "work"
-                    : "todo"
+                : sd && sd.generating === true
+                  ? "work"
+                  : t > 0 && d === t
+                    ? "done"
+                    : d > 0 || prevDone
+                      ? "work"
+                      : "todo"
             return { S, pct, line: problem || (waits ? waitLine : line), state }
           }).map((x, i, all) =>
             // Publish is never done while an earlier step is still open (not reviewed, not made yet)
             x.S.id === "pub" &&
             x.state === "done" &&
-            all.slice(0, i).some((y) => y.state !== "done")
+            all
+              .slice(0, i)
+              .some((y) => y.state !== "done" && y.state !== "skip")
               ? { ...x, state: "work" }
               : x,
           )
         }
-        const draw = (g, open) => {
-          const flow = document.getElementById("path")
-          flow.textContent = ""
-          const locked = early(g)
-          states(g).forEach(({ S, pct, line, state }, i) => {
-            const li = document.createElement("li")
-            if (locked && i > 0) {
-              li.className = "step ghost"
-              // Lyuba, Nov 28: the future steps already carry their names, faint, so a new
-              // story shows what is coming
-              const gn = document.createElement("span")
-              gn.className = "gname"
-              gn.textContent = S.name
-              li.append(gn, document.createElement("i"))
-              flow.appendChild(li)
-              return
-            }
-            li.className = "step " + state
-            // Lyuba, Nov 27: the colour says the state, not the step:
-            // working = gold, done = green, your review = orange, problem = red, not started = grey
-            const tint =
-              {
-                work: "#d9b56a",
-                done: "#86b88f",
-                wait: "#e0843f",
-                stuck: "#d2553e",
-              }[state] || "#8a7a70"
-            li.style.setProperty("--tint", tint)
-            const b = document.createElement("div")
-            b.className = "bot"
-            b.appendChild(shapeBot(S.id, tint, state))
-            const mid = document.createElement("div")
-            mid.className = "mid"
-            const n = document.createElement("div")
-            n.className = "name"
-            n.textContent = S.name
-            // Lyuba, Nov 27: a small sign after the name instead of a text label:
-            // done = check, your review = pencil, problem = pulsing dot; work shows in the bar itself
-            const SIGN = {
-              done: [ICON.check, "Done"],
-              wait: [
-                '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16H4v-3z"/><path d="M11.5 5.5l3 3"/></svg>',
-                "Waits for your review",
-              ],
-              stuck: ['<i class="pulse"></i>', "Problem"],
-            }[state]
-            if (SIGN) {
-              const st = document.createElement("span")
-              st.className = "sign"
-              st.innerHTML = SIGN[0]
-              st.setAttribute("role", "img")
-              st.setAttribute("aria-label", SIGN[1])
-              st.title = SIGN[1]
-              n.appendChild(st)
-            }
-            const bar = document.createElement("div")
-            bar.className = "bar"
-            bar.setAttribute("role", "progressbar")
-            bar.setAttribute("aria-valuenow", pct)
-            bar.setAttribute("aria-valuemin", 0)
-            bar.setAttribute("aria-valuemax", 100)
-            bar.setAttribute("aria-label", S.name)
-            const f = document.createElement("i")
-            f.style.width = pct + "%"
-            bar.appendChild(f)
-            const prog = document.createElement("div")
-            prog.className = "prog"
-            const a = document.createElement("button")
-            a.type = "button"
-            a.onclick = () => open(S.tab)
-            a.className = "go"
-            a.title = S.name
-            a.setAttribute("aria-label", "Open " + S.name)
-            a.innerHTML = ICON.arrow
-            const m = document.createElement("div")
-            m.className = "mark"
-            m.title = {
-              done: "Done",
-              work: "In progress",
-              todo: "Later",
-              wait: "Waits for you",
-              stuck: "Problem",
-            }[state]
-            m.setAttribute("aria-label", m.title)
-            m.setAttribute("role", "img")
-            // done: the check sits by the name only, nothing right of the bar
-            m.innerHTML =
-              state === "done" ? "" : state === "todo" ? ICON.clock : "<i></i>"
-            if (state === "work") bar.classList.add("loading")
-            prog.append(bar)
-            const sl = document.createElement("div")
-            sl.className = "line"
-            sl.textContent = line
-            mid.append(n, sl, prog)
-            li.append(b, mid, a)
-            flow.appendChild(li)
+        // Lyuba, Nov 28: bento tiles in the shape of what they hold; no step characters.
+        // Pictures: none = not started, see-through (.gen) = made by the bot, solid (.ok) = approved.
+        const MEDIA = {}
+        const media = (src, video) => {
+          const k = (video ? "v:" : "i:") + src
+          if (MEDIA[k]) return MEDIA[k]
+          let m
+          if (video) {
+            m = document.createElement("video")
+            m.muted = true
+            m.playsInline = true
+            m.setAttribute("playsinline", "")
+            m.preload = "metadata"
+            m.setAttribute("aria-hidden", "true")
+            m.addEventListener("loadedmetadata", () => {
+              try {
+                m.currentTime = Math.min(0.5, (m.duration || 1) / 10)
+              } catch (e) {}
+            })
+            m.src = src
+          } else {
+            m = document.createElement("img")
+            m.alt = ""
+            m.decoding = "async"
+            m.src = src
+          }
+          return (MEDIA[k] = m)
+        }
+        const GLYPH = {
+          long: '<path d="M8.3 7v6l5-3z" fill="currentColor"/><rect x="2.5" y="4" width="15" height="12" rx="2"/>',
+          shorts:
+            '<rect x="6" y="2.5" width="8" height="15" rx="2"/><path d="M9 8v4l3.2-2z" fill="currentColor"/>',
+          cover:
+            '<rect x="2.5" y="4" width="15" height="12" rx="2"/><circle cx="7" cy="8.3" r="1.3"/><path d="M3 14.5l4.2-4 3 2.8 2.6-2.3 4.2 3.8"/>',
+          post: '<path d="M3 4.5h14v9.5H9l-4 3v-3H3z"/><path d="M7 8h6M7 10.8h4"/>',
+        }
+        const glyph = (id) => {
+          const d = document.createElement("div")
+          d.className = "glyph"
+          d.innerHTML = I(GLYPH[id] || GLYPH.cover)
+          return d
+        }
+        const SIGNS = {
+          done: [ICON.check, "Approved"],
+          // Lyuba, Nov 29: an eye (look at it), in a softly pulsing circle
+          wait: [
+            '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 10s3-5.5 8.2-5.5S18.2 10 18.2 10s-3 5.5-8.2 5.5S1.8 10 1.8 10z"/><circle cx="10" cy="10" r="2.4"/></svg>',
+            "Waits for your review",
+          ],
+          stuck: ['<i class="pulse"></i>', "Problem"],
+          // Lyuba, Nov 29: not started is an empty dashed grey circle; a clock would read as "scheduled"
+          todo: ["", "Not started"],
+          skip: [
+            '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 10h8"/></svg>',
+            "Not planned",
+          ],
+        }
+        const TINT = {
+          work: "#d9b56a",
+          done: "#86b88f",
+          wait: "#e0843f",
+          stuck: "#d2553e",
+        }
+        // n layers: the front one at bottom left, the others peek out up and to the right
+        const stack = (n) => {
+          const out = []
+          for (let k = 0; k < n; k++) {
+            const L = document.createElement("div")
+            L.className = "layer " + (k ? "back" : "front")
+            const S = "var(--S)"
+            L.style.left = L.style.bottom = `calc(${k} * ${S})`
+            L.style.right = L.style.top = `calc(${n - 1 - k} * ${S})`
+            L.style.zIndex = n - k
+            out.push(L)
+          }
+          return out
+        }
+        const fillScript = (L, g, look) => {
+          const d = SCRIPT[g + "-long"]
+          const text = d && typeof d.text === "string" ? d.text.trim() : ""
+          if (!text || !look) {
+            const k = document.createElement("div")
+            k.className = "skel"
+            for (let i = 0; i < 9; i++)
+              k.appendChild(document.createElement("i"))
+            L.appendChild(k)
+            return
+          }
+          const p = document.createElement("div")
+          p.className = "paper " + look
+          // Lyuba, Nov 29: no heading on the tile, just the faded page of text
+          p.append(text.slice(0, 900))
+          L.appendChild(p)
+        }
+        const fillPost = (L, g, look) => {
+          const P = postOf(g)
+          if (!P || !look) return L.appendChild(glyph("post"))
+          if (okSrc(P.img)) {
+            const m = media(P.img, false)
+            m.className = look
+            return L.appendChild(m)
+          }
+          const q = document.createElement("div")
+          q.className = "quiz " + look
+          const opts = Array.isArray(P.opts) ? P.opts : []
+          if (opts.length) {
+            const c = document.createElement("div")
+            c.className = "qchip"
+            c.textContent = "Quiz"
+            q.appendChild(c)
+          }
+          const t = document.createElement("p")
+          t.textContent = P.q || ""
+          q.appendChild(t)
+          const ok = Number.isInteger(P.answer) ? P.answer : 0
+          opts.slice(0, 4).forEach((o, i) => {
+            const r = document.createElement("div")
+            r.className = "opt" + (i === ok ? " right" : "")
+            const s = document.createElement("span")
+            s.textContent = String(o)
+            r.append(document.createElement("b"), s)
+            q.appendChild(r)
           })
+          L.appendChild(q)
+        }
+        // Lyuba, Nov 28: Publish is a plain bar, one segment per piece, no captions
+        const fillPub = (L, g) => {
+          const tl = document.createElement("div")
+          tl.className = "pbar"
+          const rows = pubRows(g)
+          const list = rows.length ? rows : [null, null, null, null]
+          list.forEach((r) => {
+            const n = document.createElement("i")
+            if (r)
+              n.className =
+                r.status === "scheduled"
+                  ? "sched"
+                  : PUB_DONE.includes(r.status)
+                    ? "out"
+                    : ""
+            tl.appendChild(n)
+          })
+          L.appendChild(tl)
+        }
+        // Lyuba, Nov 28: no secondary text on the tiles; a step with a problem tells what broke
+        // in a notification when its tile is opened
+        let toastTimer = null
+        const notify = (name, text) => {
+          let t = document.getElementById("toast")
+          if (!t) {
+            t = document.createElement("div")
+            t.id = "toast"
+            t.setAttribute("role", "alert")
+            t.innerHTML =
+              '<i class="tdot"></i><div><b></b><p></p></div><button type="button" aria-label="Close">' +
+              I('<path d="M5 5l10 10M15 5L5 15"/>') +
+              "</button>"
+            t.querySelector("button").onclick = () => (t.hidden = true)
+            document.body.appendChild(t)
+          }
+          t.querySelector("b").textContent = name + ": problem"
+          t.querySelector("p").textContent = text || "Something went wrong."
+          t.hidden = false
+          clearTimeout(toastTimer)
+          toastTimer = setTimeout(() => (t.hidden = true), 12000)
+        }
+        const draw = (g, open) => {
+          const flow = document.querySelector("#path .bento")
+          const locked = early(g)
+          const items = states(g).map(({ S, pct, line, state }, i) => {
+            const li = document.createElement("li")
+            li.className = "tile " + (locked && i > 0 ? "locked" : state)
+            li.dataset.id = S.id
+            const ghost = locked && i > 0
+            if (!ghost) li.style.setProperty("--tint", TINT[state] || "#8a7a70")
+            const b = document.createElement("button")
+            b.type = "button"
+            b.className = "tbtn"
+            if (ghost) {
+              b.disabled = true
+              li.setAttribute("aria-hidden", "true")
+            } else {
+              b.onclick = () => open(S.tab)
+              b.setAttribute(
+                "aria-label",
+                "Open " + S.name + (line ? ": " + line : ""),
+              )
+            }
+            li.appendChild(b)
+            const doc = STEPDOCS[S.id + "-" + g]
+            const done = state === "done"
+            // Lyuba, Nov 28: a step doc with generating: true means the bot is making it right now
+            const genr = !!(doc && doc.generating === true)
+            const d =
+              done && doc
+                ? +doc.total || 0
+                : Math.max(0, Math.floor(+(doc && doc.done) || 0))
+            // look of the i-th picture: approved -> solid, made -> see-through
+            const look = (i, has) =>
+              !has ? "" : genr ? "gen" : done || i < d ? "ok" : "gen"
+            // a single picture is solid only once the whole step is approved
+            const look1 = (has) => (!has ? "" : done && !genr ? "ok" : "gen")
+            let layers
+            if (S.id === "cover" || S.id === "shorts") {
+              const list =
+                S.id === "cover"
+                  ? (coversOf(g) || []).map((c) => [c[2], false])
+                  : shorts()
+                      .map((s) => srcOf(join(s.key, g)))
+                      .map((src) => [src, true])
+              // a locked tile is one plain dashed shape, without the stack behind it
+              const n = ghost
+                ? 1
+                : Math.max(
+                    2,
+                    Math.min(3, list.length || (S.id === "cover" ? 3 : 2)),
+                  )
+              layers = stack(n)
+              layers.forEach((L, k) => {
+                const [src, vid] = list[k] || []
+                if (!ghost && src) {
+                  const m = media(src, vid)
+                  m.className = look(k, true)
+                  L.appendChild(m)
+                } else if (!k && !ghost) L.appendChild(glyph(S.id))
+              })
+            } else {
+              layers = stack(1)
+              const L = layers[0]
+              if (ghost) {
+              } else if (S.id === "script") fillScript(L, g, look1(true))
+              else if (S.id === "long") {
+                const src = srcOf(g)
+                if (src) {
+                  const m = media(src, true)
+                  m.className = look1(true)
+                  L.appendChild(m)
+                } else L.appendChild(glyph("long"))
+              } else if (S.id === "post") {
+                const P = postOf(g)
+                fillPost(L, g, look1(!!P))
+              } else if (S.id === "pub") {
+                L.style.position = "relative"
+                L.style.inset = "auto"
+              }
+            }
+            // generating: a field of soft dots with a light wave running over it, on every
+            // picture of the tile (and on empty ones while the step is in work)
+            // (Lyuba, Nov 28: only on the front picture, not on the ones stacked behind it)
+            if (!ghost && S.id !== "pub")
+              [layers[0]].forEach((L) => {
+                const empty = !L.querySelector("img,video,.paper,.quiz")
+                if (genr || (state === "work" && empty && !!doc)) {
+                  const gl = L.querySelector(".glyph")
+                  if (gl) gl.remove()
+                  const dots = document.createElement("div")
+                  dots.className = "dots"
+                  dots.innerHTML = "<i></i>"
+                  L.appendChild(dots)
+                }
+              })
+            if (!ghost) {
+              const lab = document.createElement("div")
+              lab.className = "lab"
+              const n = document.createElement("div")
+              n.className = "name"
+              n.textContent = S.name
+              const SG = SIGNS[state]
+              if (SG) {
+                const st = document.createElement("span")
+                st.className = "sign"
+                st.innerHTML = SG[0]
+                st.setAttribute("role", "img")
+                st.setAttribute("aria-label", SG[1])
+                st.title = SG[1]
+                layers[0].appendChild(st)
+              }
+              lab.append(n)
+              if (state === "skip") {
+                const sl = document.createElement("div")
+                sl.className = "line"
+                sl.textContent = line
+                lab.append(sl)
+              }
+              layers[0].appendChild(lab)
+              if (S.id === "pub") fillPub(layers[0], g)
+            } else {
+              // Lyuba, Nov 28: before the script is approved the future tiles already carry
+              // their names, faint, so a new story shows what is coming
+              const lab = document.createElement("div")
+              lab.className = "lab ghostlab"
+              const n = document.createElement("div")
+              n.className = "name"
+              n.textContent = S.name
+              lab.append(n)
+              layers[0].appendChild(lab)
+              if (S.id === "pub") layers[0].style.position = "relative"
+            }
+            layers.reverse().forEach((L) => b.appendChild(L))
+            return li
+          })
+          flow.replaceChildren(...items)
         }
         return draw
       })()
@@ -2461,7 +3183,7 @@
                 : "Short " + PART + (sh ? " · " + (sh.label || sh.key) : "")
         // A Short's heading is its format as a chip ("Film scene"); "Short N" is already in the switcher
         // (Lyuba, Nov 26). Long, Quiz and Titles keep a plain heading.
-        const isShortPart = PART === "1" || PART === "2" || PART === "3"
+        const isShortPart = /^[1-9]$/.test(PART)
         const fmt =
           (d &&
             typeof d.title === "string" &&
@@ -2619,6 +3341,27 @@
         shorts: "No Shorts here yet.",
         post: "The community post is not here yet.",
         cover: "No covers yet.",
+      }
+      // Lyuba, Nov 28: a step with a problem shows it in an alert box above the preview
+      // of its tab (not a pop-up), for as long as the problem is on the step
+      const ALERT_NAME = {
+        script: "Script",
+        cover: "Covers",
+        long: "Long video",
+        shorts: "Shorts",
+        post: "Community post",
+        pub: "Publish",
+      }
+      function showAlert(c, g) {
+        const id = c === "path" ? "" : isShort(c) ? "shorts" : c
+        const sd = id && STEPDOCS[id + "-" + g]
+        const pr = sd && typeof sd.problem === "string" ? sd.problem : ""
+        const box = $("alert")
+        box.hidden = !pr
+        if (!pr) return
+        box.querySelector("b").textContent =
+          (ALERT_NAME[id] || "Step") + ": problem"
+        box.querySelector("p").textContent = pr
       }
       function showTab(l) {
         const [c, g] = split(l)
@@ -2792,9 +3535,10 @@
         setLang(join(c, g))
         const title =
           (STORY && typeof STORY.title === "string" && STORY.title) || ""
+        // Lyuba, Nov 28: no picture behind the header; a dark grainy background instead
         const hero = STORY && okSrc(STORY.hero) ? STORY.hero : ""
         $("heroimg").hidden = !hero
-        document.body.classList.toggle("hasHero", !!hero)
+        document.body.classList.toggle("hasHero", false)
         if (hero)
           $("heroimg").style.setProperty(
             "--hero",
@@ -2808,8 +3552,39 @@
           STORY && typeof STORY.calendar === "string" ? STORY.calendar : null
         $("calb").hidden = cal === "" || (cal !== null && !okUrl(cal))
         if (cal && okUrl(cal)) $("calb").href = cal
-        // Subtitle: passage plus a short plain description, e.g. "Luke 14:7–11 · Jesus' parable of the wedding guests"
-        const sub = [STORY && STORY.passage, STORY && STORY.about]
+        $("series").textContent =
+          STORY && typeof STORY.series === "string"
+            ? STORY.series
+            : "Daily Bible Pause"
+        updateSub()
+      }
+      // Lyuba, Nov 28: subtitle is the passage and the release date of the long video in the
+      // open language, e.g. "Luke 14:7–11 · Out Thu 26 Nov". story.date (YYYY-MM-DD) wins;
+      // otherwise the date of this language's long-video publish row, else its first row.
+      function updateSub() {
+        const g = split(LANG)[1]
+        let at = null
+        if (STORY && /^\d{4}-\d{2}-\d{2}$/.test(STORY.date || ""))
+          at = kyiv(STORY.date, STORY.time)
+        else {
+          const rows = pubRows(g).filter((r) => kyiv(r.date, r.time))
+          const r =
+            rows.find((r) => /long|video/i.test(String(r.piece || ""))) ||
+            rows[0]
+          if (r) at = kyiv(r.date, r.time)
+        }
+        const out = at
+          ? "Out " +
+            at
+              .toLocaleDateString("en-GB", {
+                weekday: "short",
+                day: "numeric",
+                month: "short",
+                timeZone: "Europe/Kyiv",
+              })
+              .replace(",", "")
+          : ""
+        const sub = [STORY && STORY.passage, out]
           .filter((x) => typeof x === "string" && x)
           .join(" · ")
         $("storySub").textContent = sub
@@ -2869,6 +3644,8 @@
         $("kindLabel").textContent = KIND[c] || shortLabel(c) || "Short"
         v.classList.toggle("vert", short)
         showTab(l)
+        showAlert(c, g)
+        updateSub()
         const src = isVideo(c) ? srcOf(l) : ""
         if (!src) {
           if (v.getAttribute("src")) {

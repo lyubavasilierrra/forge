@@ -190,19 +190,29 @@ already have a steps doc or publish rows is never locked, so the script step can
 { "step": "long", "lang": "en", "done": 3, "total": 3, "line": "5:46" }
 ```
 
-Path look (Lyuba, Nov 27): the overview has no tab row (a card opens its tab; the Path icon in the
-tab row leads back), and the card colour says the state, not the step:
+Path look (Lyuba, Nov 27; bento since Nov 28): the overview has no tab row (a tile opens its tab;
+the Path icon in the tab row leads back). It is a bento grid where each tile has the shape of what
+it holds: Script is a page of text, Long video and Covers are 16:9 (other covers stacked behind),
+Shorts is 9:16 (other Shorts stacked behind), Community post shows the quiz or image, Publish is a
+strip with one bar per row. A tile with a picture shows it see-through while it waits for review and
+solid once approved. Before the script is approved the later tiles are empty dashed shapes with
+their names faint. The tile frame and the corner sign say the state:
 
-| State | When                                 | Colour           | Sign after the name                     |
-| ----- | ------------------------------------ | ---------------- | --------------------------------------- |
-| work  | started, not finished                | gold `#d9b56a`   | none; a light runs along the bar        |
-| wait  | a `waits` doc for this step          | orange `#e0843f` | pencil                                  |
-| stuck | the steps doc has `problem`          | red `#d2553e`    | pulsing dot; the line shows the problem |
-| done  | `done >= total`, everything approved | green `#86b88f`  | check                                   |
-| todo  | not started                          | grey             | none; the robot sleeps (z z)            |
+| State | When                                 | Colour           | Corner sign                     |
+| ----- | ------------------------------------ | ---------------- | ------------------------------- |
+| work  | started, not finished                | gold `#d9b56a`   | none                            |
+| wait  | a `waits` doc for this step          | orange `#e0843f` | eye in a softly pulsing circle  |
+| stuck | the steps doc has `problem`          | red `#d2553e`    | pulsing dot; the line says what |
+| done  | `done >= total`, everything approved | green `#86b88f`  | check                           |
+| todo  | not started                          | grey             | empty dashed circle             |
+| skip  | the steps doc has `skip`             | grey, dashed     | dash; the line gives the reason |
 
 Something broke (a failed render, a missing file)? Add `"problem": "Render failed twice, retrying tonight"`
-to that steps doc, and remove the field (`{"__delete__": true}`) once it is fixed.
+to that steps doc, and remove the field (`{"__delete__": true}`) once it is fixed. The bot is making
+a step right now? Set `"generating": true` on its steps doc (dots with a light wave run over the
+tile) and remove it when done. A step this story leaves out (no community post, say)? Set
+`"skip": "No community post for this story"`; the tile turns dashed with that line, and later steps
+do not wait on it (Great Banquet, Nov 30).
 
 **Post tab** (`story/main.post.<lang>`): a quiz is `{chan, when, q, opts, answer, ex}`; an image post (verse, promise) is `{chan, when, img, q}` with `img` a published file (e.g. `post-ru-v1.jpg`) and `q` the caption (Lost Sheep, Nov 26). `post.<lang>` may also be a list (Amen post + verse post); the tab shows them one under another in list order.
 
@@ -216,7 +226,7 @@ added to the template gets one too: build it with `micButton()` and connect it w
 `(correct)` (`(верный ответ)`) after the right one, then `Explanation: …` (`Пояснение: …`). Only that
 language's quiz goes in each doc.
 
-**Switcher labels**: a script doc may carry `label` ("Verse", "Quiz", "Promise"); the post part shows it in the Script switcher instead of the default "Post" (Lyuba, Nov 26).
+**Switcher labels**: a script doc may carry `label` ("Verse", "Quiz", "Promise"); the post part shows it in the Script switcher instead of the default "Post" (Lyuba, Nov 26). Short 3 shows in the switcher only when the story has a third Short (Dec 1); script parts `1` to `9` all read as Shorts.
 
 **Script text markup** (Lyuba, Nov 26): in `script/<lang>-<part>.text`, plain lines are the text she
 reviews (large light serif); `# ` is the story heading, `## ` a section ("Reflection", "Closing verse"),
@@ -226,7 +236,7 @@ Titles part), no pause marks inside the text, no markup syntax like `|*word*|` (
 
 **`waits`**: one doc per piece that waits for Lyuba, id `<tab>-<lang>`; `tab` is `script`,
 `cover`, `long`, `post`, `pub` or a Short's key (`refl`, `hist`). There are no dots on the top
-tab row (Lyuba, Nov 26). Instead its Path card turns orange with a pencil after the name
+tab row (Lyuba, Nov 26). Instead its Path tile turns orange with an eye in the corner
 and the line "Your review: <what>" (never red), and inside the Shorts switcher
 the waiting Short gets the orange dot. `what` defaults to the Short's switcher label
 ("2 · History") or the step

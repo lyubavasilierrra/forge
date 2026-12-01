@@ -125,6 +125,9 @@ export const devotionalCardSchema = z.object({
   /** `montage`: a short sharp zoom on the film at every shot cut; the
    *  captions stay still (owner, 2026-10-16). */
   introPunch: z.boolean().optional(),
+  introStepper: z.boolean().optional(),
+  stepsAhead: z.boolean().optional(),
+  bodyScale: z.number().optional(),
   /** Teaser with the long form's own voice: the call to action shown, silent,
    *  in place of the last spoken line ("Let's watch."), which still times it. */
   introCtaText: z.string().optional(),

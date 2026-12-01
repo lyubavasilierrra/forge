@@ -317,6 +317,15 @@ function buildClipFirstSegments(
       ...(chunk.pauseAfterSec ? { pauseAfterSec: chunk.pauseAfterSec } : {}),
     })
   })
+  if (d.askStep?.trim()) {
+    const v = roleVoice("conclusion")
+    segments.push({
+      id: "step-ask",
+      text: ensureTerminal(d.askStep.trim()),
+      display: "",
+      ...(v ? { voice: v } : {}),
+    })
+  }
   if (d.conclusion.trim()) {
     segments.push(
       withVoice(

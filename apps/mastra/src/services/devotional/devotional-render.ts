@@ -1966,6 +1966,14 @@ export type RenderOptions = {
   introCtaStyle?: "kinetic" | "calm"
   /** `montage`: punch zoom on the film at each shot cut (`--intro-punch`). */
   introPunch?: boolean
+  /** `montage`: the stepper column lights the first step before the film
+   *  (`--intro-stepper`; short devotional, Lyuba 2026-12-01). */
+  introStepper?: boolean
+  /** Clip-first: reflection text scale (`--reflection-scale=1.2`). */
+  reflectionScale?: number
+  /** The three stepper labels for this cut, overriding the locale's
+   *  (`--step-labels=STORY,REFLECT,QUESTION`). */
+  stepLabels?: readonly [string, string, string]
   /** Montage teaser with the long form's own opening voice (owner,
    *  2026-10-02): `hookLine` stays the long form's text (a cache hit, no new
    *  narration), its last spoken line ("Let's watch.") is cut from the audio,
@@ -3107,7 +3115,11 @@ async function renderInStage(
     musicFile,
     headerDate,
     labels: locale.labels,
-    ...(locale.stepLabels ? { stepLabels: locale.stepLabels } : {}),
+    ...(options.stepLabels
+      ? { stepLabels: options.stepLabels }
+      : locale.stepLabels
+        ? { stepLabels: locale.stepLabels }
+        : {}),
     ...(locale.hideTranslationTag ? { hideTranslationTag: true } : {}),
     // Suppressed for social cuts. This is the SECOND place the occasion enters
     // — the narration reads it from its own call — and silencing only the voice
@@ -3135,6 +3147,12 @@ async function renderInStage(
       : {}),
     ...(options.introTeaser && options.intro === "montage"
       ? { introCta: true }
+      : {}),
+    ...(options.intro === "montage" && options.introStepper
+      ? { introStepper: true }
+      : {}),
+    ...(options.reflectionScale
+      ? { reflectionScale: options.reflectionScale }
       : {}),
     ...(options.intro === "montage" && options.introPunch
       ? { introPunch: true }

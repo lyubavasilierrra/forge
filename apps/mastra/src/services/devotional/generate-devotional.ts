@@ -187,6 +187,10 @@ export type GeneratedDevotional = {
   /** Eleven v4 audio tags per non-reflection segment, for a continuous read
    *  (see ReflectionParagraph.direction). */
   voiceDirections?: Partial<Record<VoicedRole, string>>
+  /** Clip-first only: a short spoken line on a third stepper screen right
+   *  before the conclusion (short devotional: ВОПРОС / QUESTION step,
+   *  Lyuba 2026-12-01). Read in the conclusion's voice. */
+  askStep?: string
   /** One phrase to accent per reflection chunk (verbatim substring, or ""),
    *  aligned with splitReflection(reflection.text). */
   reflectionHighlights: string[]
@@ -310,6 +314,7 @@ export const GeneratedDevotionalSchema = z.object({
     )
     .optional(),
   reflectionHighlights: z.array(z.string()),
+  askStep: z.string().optional(),
   conclusion: z.string(),
   question: z.string(),
   prayer: z.string(),

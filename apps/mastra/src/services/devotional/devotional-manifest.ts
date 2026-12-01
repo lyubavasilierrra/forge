@@ -66,6 +66,10 @@ export type DevotionalManifest = {
   /** `montage`: a short sharp zoom on the FILM at every shot cut (text
    *  stays still), owner 2026-10-16 (Paralytic intro). */
   introPunch?: boolean
+  /** `montage`: the stepper column lights the first step before the film. */
+  introStepper?: boolean
+  /** Clip-first: the reflection text this much larger (short devotional). */
+  reflectionScale?: number
   /** Teaser CTA look: `calm` sets the last line as one quiet centred line
    *  instead of another kinetic stack. */
   introCtaStyle?: "kinetic" | "calm"
@@ -179,6 +183,10 @@ export type BuildManifestInput = {
   /** `montage`: a short sharp zoom on the FILM at every shot cut (text
    *  stays still), owner 2026-10-16 (Paralytic intro). */
   introPunch?: boolean
+  /** `montage`: the stepper column lights the first step before the film. */
+  introStepper?: boolean
+  /** Clip-first: the reflection text this much larger (short devotional). */
+  reflectionScale?: number
   /** Teaser CTA look: `calm` sets the last line as one quiet centred line
    *  instead of another kinetic stack. */
   introCtaStyle?: "kinetic" | "calm"
@@ -378,6 +386,9 @@ function buildClipFirstManifest(
             ...(input.intro === "montage" && input.introPunch
               ? { introPunch: true }
               : {}),
+            ...(input.intro === "montage" && input.introStepper
+              ? { introStepper: true }
+              : {}),
             ...(input.intro === "montage" &&
             input.introCta &&
             input.introCtaStyle === "calm"
@@ -488,6 +499,7 @@ function buildClipFirstManifest(
       kind: "reflection-focus",
       sectionLabel: "",
       text: cardText,
+      ...(input.reflectionScale ? { bodyScale: input.reflectionScale } : {}),
       ...(highlight ? { highlight } : {}),
       ...(mark ? { sourceMark: mark } : {}),
       ...(callout ? { verseCallout: callout } : {}),
@@ -505,6 +517,11 @@ function buildClipFirstManifest(
       ...(seg.words && seg.words.length > 0 ? { words: seg.words } : {}),
     })
   })
+
+  // Short devotional: a third stepper screen (QUESTION) right before the
+  // closing question (Lyuba, 2026-12-01).
+  const stepAsk = stepCard("step-ask", 2, { steps: STEPS })
+  if (stepAsk) cards.push(stepAsk)
 
   const conclusion = withAudio("conclusion", {
     kind: "conclusion",
@@ -647,6 +664,7 @@ export function buildDevotionalManifest(
       kind: "step",
       stepIndex,
       stepLeadSec: STEP_LEAD_SEC,
+      ...(input.introStepper ? { stepsAhead: true } : {}),
       ...extra,
     })
 

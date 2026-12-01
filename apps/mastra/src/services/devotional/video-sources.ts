@@ -744,6 +744,32 @@ const SOURCES: VideoSource[] = [
       byLang: { ru: "video-sources/lumo-luke-1-zechariah.ru.vtt" },
     },
   },
+  {
+    // The Great Banquet as ONE vertical short devotional (Lyuba, 2026-12-01,
+    // story-session-brief rule 17): only Luke 14:18-20, the three excuses.
+    // EN "But they all alike began to make excuses" 171.35 to "so I can't
+    // come" 194.7; RU «Но один за другим» 169.1 to «не могу прийти» 191.7.
+    // Same cue files as the long form.
+    key: "lumo-luke-14-banquet-short",
+    // 1098, beside the Fig Tree short, far from the story indices.
+    index: 1098,
+    mediaComponentId: "6_GOLuke2615",
+    title: "The Great Banquet",
+    film: "lumo",
+    passage: { reference: "Luke 14:18-20", osisRef: "Luke.14.18-Luke.14.20" },
+    window: { startSec: 171.1, lengthSec: 24.0 },
+    windowByLang: { ru: { startSec: 168.9, lengthSec: 23.2 } },
+    maxVideoCardSec: 29,
+    videoSpeed: 1.0,
+    filmCaptionStyle: "scroll",
+    filmMark: "lumo",
+    style: "clean",
+    captions: {
+      kind: "file",
+      path: "video-sources/lumo-luke-14-banquet.en.vtt",
+      byLang: { ru: "video-sources/lumo-luke-14-banquet.ru.vtt" },
+    },
+  },
 ]
 
 const BY_KEY = new Map(SOURCES.map((s) => [s.key, s]))

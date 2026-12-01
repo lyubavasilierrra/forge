@@ -2528,6 +2528,8 @@ function ClipIntro({
   ctaCalm = false,
   kinetic = [],
   kicker = "IN THIS DEVOTIONAL",
+  style,
+  stepper = false,
 }: {
   variant: "cover" | "bands" | "hook" | "watch" | "opening" | "montage"
   leadSec: number
@@ -2569,6 +2571,10 @@ function ClipIntro({
   ctaCalm?: boolean
   /** `montage`: the words under the Jesus Film mark, in the film's language. */
   kicker?: string
+  /** `montage`: before the film, the stepper column with the first step
+   *  lighting (instead of the big step word and the passage). Short
+   *  devotional, Lyuba 2026-12-01: the same element as the later hand-overs. */
+  stepper?: boolean
   /** `montage`: kinetic captions per line, the "stack" layout (owner's pick,
    *  2026-09-30). When set, they replace the small line + big caption. */
   kinetic?: ReadonlyArray<{
@@ -3188,7 +3194,46 @@ function ClipIntro({
             </AbsoluteFill>
           )
         })}
-        {t >= watchFrom ? (
+        {stepper && t >= watchFrom ? (
+          <Sequence
+            from={Math.round(watchFrom * fps)}
+            durationInFrames={watchFrames}
+            layout="none"
+          >
+            {(() => {
+              const st = t - watchFrom
+              const clampBoth = {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              } as const
+              const lit = interpolate(st, [0.15, 0.75], [0, 1], clampBoth)
+              const out = interpolate(
+                st,
+                [watchFrames / fps - 0.45, watchFrames / fps],
+                [1, 0],
+                clampBoth,
+              )
+              return (
+                <AbsoluteFill style={{ opacity: out }}>
+                  <StepperStack
+                    variant="line"
+                    stepIndex={0}
+                    glowPos={0}
+                    goldness={(i) => (i === 0 ? lit : 0)}
+                    style={style}
+                    px={px}
+                    width={frameWidth}
+                    height={frameHeight}
+                    lightOpacity={lit}
+                    steps={steps}
+                    showAhead
+                  />
+                </AbsoluteFill>
+              )
+            })()}
+          </Sequence>
+        ) : null}
+        {!stepper && t >= watchFrom ? (
           <Sequence
             from={Math.round(watchFrom * fps)}
             durationInFrames={watchFrames}
@@ -3204,7 +3249,7 @@ function ClipIntro({
             />
           </Sequence>
         ) : null}
-        {passageRef && t >= watchFrom ? (
+        {!stepper && passageRef && t >= watchFrom ? (
           <WatchPassage
             text={passageRef}
             t={t - watchFrom}
@@ -5189,6 +5234,7 @@ function CardBody({
         width={vw}
         height={vh}
         lightOpacity={lightOpacity}
+        showAhead={card.stepsAhead === true}
         {...(card.steps ? { steps: card.steps } : {})}
         {...(card.headline
           ? {
@@ -5767,11 +5813,11 @@ function CardBody({
           // most of the screen), so trimmed to 58px (px(21)), then to 52px
           // (px(19)) after the owner asked again on the word-reveal cut.
           fontSize:
-            wideText === "right"
+            (wideText === "right"
               ? px(20)
               : wideText === "bottom"
                 ? px(22)
-                : px(21),
+                : px(21)) * (card.bodyScale ?? 1),
           lineHeight: 1.46,
           color: style.body,
           // The wide cut centres its reflection (owner, 2026-09-25). Set HERE
@@ -6226,6 +6272,7 @@ function CardBody({
             {...(card.introKinetic ? { kinetic: card.introKinetic } : {})}
             {...(card.introKicker != null ? { kicker: card.introKicker } : {})}
             {...(card.passageRef ? { passageRef: card.passageRef } : {})}
+            stepper={card.introStepper === true}
             cta={card.introCta === true}
             ctaCalm={card.introCtaStyle === "calm"}
             {...(card.introCtaText ? { ctaText: card.introCtaText } : {})}

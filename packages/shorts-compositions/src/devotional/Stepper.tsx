@@ -55,6 +55,10 @@ export const StepperStack: React.FC<{
    *  before it stands as PASSED from the first frame, rather than as the
    *  current one until the move begins and then snapping to size. */
   stepIndex?: number
+  /** `line`: draw the rails still ahead as faint lines and keep the steps
+   *  ahead readable (short devotional, Lyuba 2026-12-01: "people must see
+   *  the points"). */
+  showAhead?: boolean
 }> = ({
   variant,
   glowPos,
@@ -67,6 +71,7 @@ export const StepperStack: React.FC<{
   headline,
   steps,
   stepIndex,
+  showAhead = false,
 }) => {
   const STEPS = steps ?? DEVOTIONAL_STEPS
   // Owner: round one's type was too big and too heavy. Smaller, and 600 rather
@@ -100,6 +105,7 @@ export const StepperStack: React.FC<{
         width={width}
         height={height}
         lightOpacity={lightOpacity}
+        showAhead={showAhead}
       />
     )
   }
@@ -459,7 +465,18 @@ const StepperLine: React.FC<{
   width: number
   height: number
   lightOpacity: number
-}> = ({ steps, target, glowPos, style, px, width, height, lightOpacity }) => {
+  showAhead?: boolean
+}> = ({
+  steps,
+  target,
+  glowPos,
+  style,
+  px,
+  width,
+  height,
+  lightOpacity,
+  showAhead = false,
+}) => {
   // `glowPos` runs from the step just done to `target`. The progress of the
   // move is how far along that unit it has come; a first step, with nothing
   // to travel from, is simply lit.
@@ -511,12 +528,16 @@ const StepperLine: React.FC<{
         const focusBlur = isCur
           ? LINE_AHEAD_BLUR * (1 - lit) * (cur === 0 ? 0 : 1)
           : ahead
-            ? LINE_AHEAD_BLUR * (i - cur)
+            ? showAhead
+              ? 0.5
+              : LINE_AHEAD_BLUR * (i - cur)
             : 0
         const opacity = isCur
           ? 0.55 + 0.45 * (cur === 0 ? 1 : lit)
           : ahead
-            ? 0.3
+            ? showAhead
+              ? 0.55
+              : 0.3
             : 0.85
         // A slight swell as the step lights, settling back to the size of
         // the others: the step is shown to have been activated, no more
@@ -571,6 +592,22 @@ const StepperLine: React.FC<{
                   const passed = i < cur - 1
                   const drawing = i === cur - 1
                   const len = passed ? 1 : drawing ? drawn : 0
+                  if (len <= 0 && showAhead) {
+                    return (
+                      <div
+                        style={{
+                          position: "absolute",
+                          left: width / 2 - px(LINE_RAIL_W) / 2,
+                          top: railTop(i),
+                          width: px(LINE_RAIL_W),
+                          height: railLen,
+                          borderRadius: px(LINE_RAIL_W),
+                          background: "rgba(255,255,255,0.2)",
+                          pointerEvents: "none",
+                        }}
+                      />
+                    )
+                  }
                   if (len <= 0) return null
                   const railGold = drawing ? 1 - lit : 0
                   return (

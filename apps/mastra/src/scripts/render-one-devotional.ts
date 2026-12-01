@@ -224,6 +224,21 @@ async function main() {
       // `--intro-punch`: a short sharp zoom on the film at every shot cut of
       // the montage opening; the captions stay still (owner, 2026-10-16).
       ...(process.argv.includes("--intro-punch") ? { introPunch: true } : {}),
+      ...(process.argv.includes("--intro-stepper")
+        ? { introStepper: true }
+        : {}),
+      ...(arg("reflection-scale")
+        ? { reflectionScale: Number(arg("reflection-scale")) }
+        : {}),
+      ...(arg("step-labels")
+        ? {
+            stepLabels: arg("step-labels")!.split(",") as unknown as readonly [
+              string,
+              string,
+              string,
+            ],
+          }
+        : {}),
       // Social opening: `--quote-a/--quote-b` (+ `--quote-a-strong`, etc.).
       ...(arg("quote-a") && arg("quote-b")
         ? {

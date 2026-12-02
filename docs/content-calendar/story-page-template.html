@@ -3092,6 +3092,7 @@
                 at: new Date().toISOString(),
               })
               ta.value = ""
+              micDone(ta)
               st.textContent = ""
             } catch (err) {
               st.textContent = "Could not save. Try again."
@@ -3940,6 +3941,7 @@
             at: new Date().toISOString(),
           })
           note.value = ""
+          micDone(note)
           try {
             localStorage.removeItem("ph-draft")
           } catch (e) {}
@@ -3973,6 +3975,16 @@
           )
         }
       }
+      // A saved text box is done with dictation: stop listening and forget its text, so a late
+      // phrase cannot write the saved note back into the empty box (Lyuba, Dec 2)
+      function micDone(ta) {
+        if (!MIC_ON || MIC_ON.ta !== ta) return
+        const T = MIC_ON
+        MIC_ON = null
+        T.btn.setAttribute("aria-pressed", "false")
+        T.btn.title = "Dictate"
+        if (DICT) DICT.stop().catch(() => {})
+      }
       function micButton() {
         const b = document.createElement("button")
         b.type = "button"
@@ -3999,6 +4011,8 @@
         const show = (partial) => {
           const T = MIC_ON
           if (!T) return
+          // the box was changed outside dictation (typed, cleared, saved): build on what is there now
+          if (T.last !== undefined && T.ta.value !== T.last) T.base = T.ta.value
           const base = T.base
           T.ta.value =
             base +
@@ -4007,11 +4021,14 @@
                   ? " "
                   : "") + partial
               : "")
+          T.last = T.ta.value
           T.ta.dispatchEvent(new Event("input", { bubbles: true }))
         }
         d.onPartial(({ text }) => show(text))
         d.onFinal(({ text }) => {
           if (!MIC_ON) return
+          const M = MIC_ON
+          if (M.last !== undefined && M.ta.value !== M.last) M.base = M.ta.value
           const base = MIC_ON.base
           MIC_ON.base = base + (base && !/[\s]$/.test(base) ? " " : "") + text
           show("")
@@ -4022,8 +4039,13 @@
           if (!T) return
           T.btn.setAttribute("aria-pressed", live)
           T.btn.title = live ? "Stop dictation" : "Dictate"
-          if (live) T.say("Listening…")
-          else {
+          if (live) {
+            T.armed = true
+            T.say("Listening…")
+          } else {
+            // dictation ended: the next tap on a mic starts a fresh one. Only a session that was
+            // listening ends here, so switching to another box's mic is not undone by the old stop
+            if (T.armed && MIC_ON === T) MIC_ON = null
             if (reason === "not_granted") micOff(T.say)
             else T.say("")
           }

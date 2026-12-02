@@ -1637,6 +1637,17 @@
         max-width: 100%;
         justify-self: center;
         margin-inline: auto;
+        /* Lyuba, Dec 2: while the script scrolls, the part switcher sticks under the tab row,
+           with the same blur behind it once it sticks */
+        position: sticky;
+        top: calc(var(--tabsH, 42px) + 8px);
+        z-index: 4;
+        transition: background 0.2s;
+      }
+      #partSeg.stuck {
+        background: color-mix(in srgb, var(--bg) 55%, transparent);
+        -webkit-backdrop-filter: blur(18px) saturate(1.2);
+        backdrop-filter: blur(18px) saturate(1.2);
       }
       .script {
         display: grid;
@@ -3602,12 +3613,25 @@
         if (!window.__tabsWatch) {
           window.__tabsWatch = true
           const t = document.querySelector(".tabs")
-          const check = () =>
-            t &&
+          const ps = document.getElementById("partSeg")
+          const check = () => {
+            if (!t) return
             t.classList.toggle(
               "stuck",
               window.scrollY > 0 && t.getBoundingClientRect().top <= 0.5,
             )
+            // the script part switcher sticks just under the tab row (Lyuba, Dec 2)
+            const h = t.offsetHeight
+            document.documentElement.style.setProperty("--tabsH", h + "px")
+            if (ps)
+              ps.classList.toggle(
+                "stuck",
+                window.scrollY > 0 &&
+                  ps.offsetParent !== null &&
+                  ps.getBoundingClientRect().top <= h + 8.5,
+              )
+          }
+          window.addEventListener("resize", check, { passive: true })
           window.addEventListener("scroll", check, { passive: true })
           check()
         }

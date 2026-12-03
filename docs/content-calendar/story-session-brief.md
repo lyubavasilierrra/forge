@@ -6,6 +6,16 @@ chapter, the long-form date and the Shorts slots; this file is the rest of the b
 
 Talk to Lyuba in Russian, plainly, without jargon. Files, commits and docs stay in English.
 
+**MANDATORY: the story page shows the real state at all times (Lyuba, 2026-12-03).** She made the
+story page to see progress without asking. Every time something changes, write it to the page in
+the same turn, before you reply to her: a render starts or finishes (`generating`), a piece goes
+to her for review (`waits` doc), she approves it (steps `done`, delete the `waits` doc), a file
+is uploaded, scheduled or live (`publish` row), something breaks or a slot is missed (`problem`).
+Rename the session at each stage at the same moment (✍️ → 🎬 → 📱 → ✅). A turn that changes
+the story's state and leaves the page or the title behind is a missed step, not a shortcut.
+(The Beginning, Dec 2-3: approvals and uploads were never marked, the page still said "review"
+and the title still said 🎬 while publishing was under way.)
+
 1. Name this session "✍️ <d/m> <Story>" with `mcp__ccd_session_mgmt__set_session_title` on
    "self", where <d/m> is the long-form date without the year, e.g. "✍️ 4/11 Boy with a Spirit"
    (Lyuba, Oct 31; date before the name since Nov 27 so long names never hide it). The stage emoji then moves ✍️ → 🎬 → 📱 → ✅; keep the date when you rename. Write `session: <this session's id>` into the

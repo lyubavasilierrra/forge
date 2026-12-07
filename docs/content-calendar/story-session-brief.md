@@ -16,7 +16,21 @@ the story's state and leaves the page or the title behind is a missed step, not 
 (The Beginning, Dec 2-3: approvals and uploads were never marked, the page still said "review"
 and the title still said 🎬 while publishing was under way.)
 
-1. Name this session "✍️ <d/m> <Story>" with `mcp__ccd_session_mgmt__set_session_title` on
+**MANDATORY: "Show for review" checklist (Lyuba, 2026-12-07).** Stills, videos, covers and
+scripts for her review NEVER go to chat (no SendUserFile, no attached frames). A user-level hook
+(`~/.claude/hooks/block-review-files-in-chat.py`, PreToolUse on SendUserFile) blocks media from
+`~/Desktop/Social Media`, `~/Desktop/Devos` and scratchpads. Every time something is ready for her:
+
+1. Make a 720p crf23 faststart copy (stills: one contact sheet JPG) and `publish_files` it to the
+   story page; remove the previous version's file.
+2. Point the page at it: `story/main.assets["<key>-<lang>"] = {src, ver}` (Shorts / Video), or the
+   Covers / Script tab's data; bump `ver`.
+3. Set the `steps/<piece>` line to what she will see ("v2 on the page, waiting for your review").
+4. Write a `waits` doc for the piece; answer her old timed notes (`status: "fixed"`, `reply`).
+5. Add a README line, rename the session if the stage changed.
+6. Only then reply in Russian: which tab to open, what changed, «**Тебе:** посмотри … на странице».
+
+7. Name this session "✍️ <d/m> <Story>" with `mcp__ccd_session_mgmt__set_session_title` on
    "self", where <d/m> is the long-form date without the year, e.g. "✍️ 4/11 Boy with a Spirit"
    (Lyuba, Oct 31; date before the name since Nov 27 so long names never hide it). The stage emoji then moves ✍️ → 🎬 → 📱 → ✅; keep the date when you rename. Write `session: <this session's id>` into the
    story's doc in the calendar's `stories` collection (id = slug of the story).
@@ -44,7 +58,7 @@ and the title still said 🎬 while publishing was under way.)
    (team values in its references/team-setup.md; the repo copy in team-skills/ stays blank).
    Previews and notes for approval go on this page (Video and Shorts tabs have timed notes);
    rule 10's calendar upload is no longer needed once the story page exists.
-2. A JESUS-film (1979) story is built the way the JESUS version of Bartimaeus was built (folder
+8. A JESUS-film (1979) story is built the way the JESUS version of Bartimaeus was built (folder
    ~/Desktop/Social Media/Bartimaeus, README line 1: JESUS film ch. 32): the LUMO steps (segment,
    source key, scroll captions, x1.05) do not apply, the credits name the JESUS film, and the
    YouTube description mentions "the JESUS film" in its first two lines. Check the chapter
@@ -55,26 +69,26 @@ and the title still said 🎬 while publishing was under way.)
    series) and, where one fits, a YouVersion plan; see memory jfp-drive-materials. Before you
    write, confirm the passage is actually shown in that JESUS chapter; if it is not (Lost Sheep,
    Nov 26: ch. 29 is Levi's meal, the parable is not in the film), tell Lyuba and offer LUMO.
-3. Follow the recipe in /Users/mac/Forge/.claude/worktrees/devo-lab/docs/handoffs/devotional-new-story-kickoff.md exactly, and work in that worktree. It covers the film source, the storyteller writer, the checks, the RU script and the folder layout. Also follow the memory notes in /Users/mac/.claude/projects/-Users-mac-Forge/memory/ (MEMORY.md is the index), especially:
+9. Follow the recipe in /Users/mac/Forge/.claude/worktrees/devo-lab/docs/handoffs/devotional-new-story-kickoff.md exactly, and work in that worktree. It covers the film source, the storyteller writer, the checks, the RU script and the folder layout. Also follow the memory notes in /Users/mac/.claude/projects/-Users-mac-Forge/memory/ (MEMORY.md is the index), especially:
    - the storyteller path, opening rules, one insight explained, no source names aloud, no dashes, no worn moves;
    - the closing verse from elsewhere (pick one verified BSB verse yourself, no options since 2026-10-30);
    - RU gender-neutral address and the RU playbook.
      If the kickoff doc does not exist yet, stop and tell Lyuba in Russian that the recipe is missing.
 
-4. Hard limits before Lyuba approves:
-   - no voice recording, no ElevenLabs calls, no renders, nothing that costs money;
-   - no publishing, and nothing in YouTube or Meta.
-     Stop with the EN script and the RU script saved in the story folder, plus README.txt with the status line "script draft, waiting for Lyuba's edits".
+10. Hard limits before Lyuba approves:
+    - no voice recording, no ElevenLabs calls, no renders, nothing that costs money;
+    - no publishing, and nothing in YouTube or Meta.
+      Stop with the EN script and the RU script saved in the story folder, plus README.txt with the status line "script draft, waiting for Lyuba's edits".
 
-5. End with one short Russian message to Lyuba:
-   - the story and its planned date;
-   - where the two scripts are;
-   - the closing verse you picked (no options; she asks if she wants another);
-   - anything you were unsure about.
-     Do not ask "should I continue?". After her approval everything runs on its own, in this same session (Lyuba, 2026-10-31): voice and render, the three covers, the captions, and, once she approves the video and covers, publishing them yourself with the `dbp-publishing` skill (Lyuba, Nov 30: no hand-off to a separate Publishing session); then the Shorts she approved, published the same way. Ask her only for approvals.
-6. Calendar rows this story owns (added by the Calendar session, 2026-10-22): query the content calendar (ArtifactData query, url https://claude.ai/artifact/BUdriP79dkGFDPR89MY1dt, collection "posts", where story == <this story>) and add every planned row to README.txt as a to-do list. Since Nov 10, 2026 Community posts follow a fixed rotation, one of each per week, YouTube EN + RU only, 10:00 Kyiv: Tue = post-verse (the key BSB verse of the latest long form on a film frame, reuse the verse card; short caption, no "watch the video"), Thu = post-quiz (YouTube Quiz post: one Bible-knowledge question about the story, 3 answers, the explanation may point to the long video), Sat = post-amen (one short promise line from the reflection addressed to the viewer, big text on an image; caption ends "Type Amen" / «Напишите «Аминь»»). The calendar assigns each post to the latest long form before it, so a story may own one or two of them. No polls with personal questions, no long texts, no "new video" announcements. This session makes the post (text + image, EN + RU) with its captions file, and schedules it with the `dbp-publishing` skill once she approves it (Saturday posts are scheduled by Friday). Do not make it before the script is approved.
+11. End with one short Russian message to Lyuba:
+    - the story and its planned date;
+    - where the two scripts are;
+    - the closing verse you picked (no options; she asks if she wants another);
+    - anything you were unsure about.
+      Do not ask "should I continue?". After her approval everything runs on its own, in this same session (Lyuba, 2026-10-31): voice and render, the three covers, the captions, and, once she approves the video and covers, publishing them yourself with the `dbp-publishing` skill (Lyuba, Nov 30: no hand-off to a separate Publishing session); then the Shorts she approved, published the same way. Ask her only for approvals.
+12. Calendar rows this story owns (added by the Calendar session, 2026-10-22): query the content calendar (ArtifactData query, url https://claude.ai/artifact/BUdriP79dkGFDPR89MY1dt, collection "posts", where story == <this story>) and add every planned row to README.txt as a to-do list. Since Nov 10, 2026 Community posts follow a fixed rotation, one of each per week, YouTube EN + RU only, 10:00 Kyiv: Tue = post-verse (the key BSB verse of the latest long form on a film frame, reuse the verse card; short caption, no "watch the video"), Thu = post-quiz (YouTube Quiz post: one Bible-knowledge question about the story, 3 answers, the explanation may point to the long video), Sat = post-amen (one short promise line from the reflection addressed to the viewer, big text on an image; caption ends "Type Amen" / «Напишите «Аминь»»). The calendar assigns each post to the latest long form before it, so a story may own one or two of them. No polls with personal questions, no long texts, no "new video" announcements. This session makes the post (text + image, EN + RU) with its captions file, and schedules it with the `dbp-publishing` skill once she approves it (Saturday posts are scheduled by Friday). Do not make it before the script is approved.
 
-7. Open decisions on the content page: whenever you wait on Lyuba (script approval, verse choice, topic choice, cover approval, opening/closing lines), write it into the calendar's `stories` collection, doc id = slug of the story (e.g. "lost-sheep"): { todo: [{ piece, lang, stage, text, options, link }] } — recipe in docs/content-calendar/README.md, section "Content view and open decisions". Remove items once she has decided. This is the only collection a story session writes.
+13. Open decisions on the content page: whenever you wait on Lyuba (script approval, verse choice, topic choice, cover approval, opening/closing lines), write it into the calendar's `stories` collection, doc id = slug of the story (e.g. "lost-sheep"): { todo: [{ piece, lang, stage, text, options, link }] } — recipe in docs/content-calendar/README.md, section "Content view and open decisions". Remove items once she has decided. This is the only collection a story session writes.
 
 8a. Script review on the story page (Lyuba, Nov 26; replaces the Claude Doc review below from
 the next story on): put the scripts in the page's Script tab as `script` docs (rule 1), switcher Long / Short 1 / Short 2 / Quiz /

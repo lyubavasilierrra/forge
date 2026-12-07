@@ -171,9 +171,11 @@ comment thread.
 
 17. December Shorts set and the SHORT DEVOTIONAL (Lyuba, Nov 30; rules from Analytics):
     - From Dec 8 every channel posts one Short a day, and two Shorts of one story never fall on neighbouring days.
-      A Tuesday story gets 4 Shorts: reflection, film-scene, a short devotional (Sunday) and an insight Short.
-      A Friday story gets 3 Shorts: reflection, film-scene and insight. The calendar rows give each date.
-    - The short devotional goes out weekly on both channels (RU, EN, plus the EN version on FB+IG). It condenses the
+    - WEEKLY FORMULA (Lyuba, 2026-12-07), replaces the old Tuesday/Friday sets: 2 stories a week, and EVERY story
+      gets a long form + a short devotional + a film-scene Short + a reflection Short, each in EN and RU (FB+IG reuse
+      the EN files). An insight Short only when the Calendar gives it a free day (about one story in two); in December
+      there is no room for insight Shorts. The calendar rows give each date.
+    - The short devotional goes out on both channels (RU, EN, plus the EN version on FB+IG). It condenses the
       whole devotional into one vertical video, 1-2 min, aiming for about 60 s. First test: RU Fig Tree, Nov 25:
       71% stayed to watch, against 50-56% for regular RU Shorts. But reach stopped after day one, and only 16% saw the end.
       1. The opening hook is 3-5 s, as in Fig Tree.

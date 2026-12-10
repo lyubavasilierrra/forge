@@ -745,6 +745,35 @@ const SOURCES: VideoSource[] = [
     },
   },
   {
+    // Luke 1:39-56 closes segment 6_GOLuke2601 (LUMO Luke 1:1-56). EN "At that
+    // time Mary got ready" starts at 457.1 after music; "and then returned
+    // home" (1:56) ends at 585.1, a breath before the segment's last frames
+    // (589.0). Music gaps inside the Magnificat (509.7-514.3, 534.8-538.6,
+    // 574.8-580.6) are left to removeInternalGaps. Index 1026 leaves 1025 to
+    // Gabriel and Mary (Luke 1:26-38), made in parallel.
+    key: "lumo-luke-1-elizabeth",
+    index: 1026,
+    mediaComponentId: "6_GOLuke2601",
+    title: "Mary Visits Elizabeth",
+    film: "lumo",
+    passage: { reference: "Luke 1:39-56", osisRef: "Luke.1.39-Luke.1.56" },
+    window: { startSec: 456.4, lengthSec: 129.2 },
+    // RU «Вскоре после этого Мария собралась» starts at 456.2; «возвратилась
+    // домой» ends at 585.35.
+    windowByLang: { ru: { startSec: 456.0, lengthSec: 129.8 } },
+    // EN 129.2s / 1.05 is ~123s on screen, plus a breath.
+    maxVideoCardSec: 125,
+    videoSpeed: 1.05,
+    filmCaptionStyle: "scroll",
+    filmMark: "lumo",
+    style: "clean",
+    captions: {
+      kind: "file",
+      path: "video-sources/lumo-luke-1-elizabeth.en.vtt",
+      byLang: { ru: "video-sources/lumo-luke-1-elizabeth.ru.vtt" },
+    },
+  },
+  {
     // Gabriel and Mary (Luke 1:26-38), same LUMO segment as Zechariah
     // (6_GOLuke2601, Luke 1:1-56). EN "In the sixth month" starts at 312.9
     // after the music that follows 1:25; "Then the angel left her" (1:38)

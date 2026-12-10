@@ -496,6 +496,25 @@ const STORIES: Record<
     ],
     out: "Zechariah",
   },
+  "lumo-luke-1-elizabeth": {
+    // No setting: the card opens on "At that time Mary got ready", which is
+    // 1:39 itself; the annunciation to Mary (1:26-38) is its own episode.
+    terms: [
+      "Elisabeth",
+      "Elizabeth",
+      "Mary",
+      "Magnificat",
+      "Hill country",
+      "Juda",
+      "Hannah",
+      "Abraham",
+      "Humble",
+      "Salutation",
+      // Edersheim: Mary's journey to Elisabeth and the hymn.
+      "THE ANNUNCIATION OF THE VIRGIN MARY",
+    ],
+    out: "Elizabeth",
+  },
   "jesus-28": {
     // No setting: the card opens on the street and Jesus' question, which is
     // 13:18 itself; the healing of the bent woman before it (13:10-17) is

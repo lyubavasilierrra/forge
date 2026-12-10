@@ -745,6 +745,36 @@ const SOURCES: VideoSource[] = [
     },
   },
   {
+    // John Is Born (Luke 1:57-80): the scene opens LUMO segment 2602 (Luke
+    // 1:57-2:40). EN "When it was time for Elizabeth" starts at 2.2 after
+    // music; "until he appeared publicly to Israel" (1:80) ends at 182.8,
+    // then music to "In those days Caesar Augustus" (2:1) at ~188. The
+    // whole birth, naming and Zechariah's song (~2.9 min on screen).
+    // Index 1027: 1025/1026 are left to Gabriel and Mary / Mary Visits
+    // Elizabeth, written in parallel (Dec 10).
+    key: "lumo-luke-1-john",
+    index: 1027,
+    mediaComponentId: "6_GOLuke2602",
+    title: "John Is Born",
+    film: "lumo",
+    passage: { reference: "Luke 1:57-80", osisRef: "Luke.1.57-Luke.1.80" },
+    window: { startSec: 0.0, lengthSec: 184.0 },
+    // RU «Когда подошло время» starts at 1.5; «открыто явился Израилю» ends
+    // at 179.25, then music to «В те дни Цезарь Август».
+    windowByLang: { ru: { startSec: 0.0, lengthSec: 180.8 } },
+    // EN 184.0s / 1.05 is ~175.2s on screen, plus a breath.
+    maxVideoCardSec: 178,
+    videoSpeed: 1.05,
+    filmCaptionStyle: "scroll",
+    filmMark: "lumo",
+    style: "clean",
+    captions: {
+      kind: "file",
+      path: "video-sources/lumo-luke-1-john.en.vtt",
+      byLang: { ru: "video-sources/lumo-luke-1-john.ru.vtt" },
+    },
+  },
+  {
     // Luke 1:39-56 closes segment 6_GOLuke2601 (LUMO Luke 1:1-56). EN "At that
     // time Mary got ready" starts at 457.1 after music; "and then returned
     // home" (1:56) ends at 585.1, a breath before the segment's last frames

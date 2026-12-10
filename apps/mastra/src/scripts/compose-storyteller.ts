@@ -496,6 +496,26 @@ const STORIES: Record<
     ],
     out: "Zechariah",
   },
+  "lumo-luke-1-john": {
+    // No setting: the card opens on "When it was time for Elizabeth", which
+    // is 1:57 itself, at the start of LUMO segment 2602.
+    terms: [
+      "Zacharias",
+      "Zechariah",
+      "Elisabeth",
+      "Elizabeth",
+      "John",
+      "Circumcision",
+      "Benedictus",
+      "Horn",
+      "Dayspring",
+      "Wilderness",
+      // Edersheim: the naming at the circumcision, "his last words had been
+      // those of unbelief, his first were those of praise".
+      "THE ANNUNCIATION OF JESUS THE MESSIAH, AND THE BIRTH OF HIS FORERUNNER.",
+    ],
+    out: "John",
+  },
   "lumo-luke-1-elizabeth": {
     // No setting: the card opens on "At that time Mary got ready", which is
     // 1:39 itself; the annunciation to Mary (1:26-38) is its own episode.

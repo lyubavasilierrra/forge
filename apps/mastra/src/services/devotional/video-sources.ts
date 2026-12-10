@@ -745,6 +745,33 @@ const SOURCES: VideoSource[] = [
     },
   },
   {
+    // Gabriel and Mary (Luke 1:26-38), same LUMO segment as Zechariah
+    // (6_GOLuke2601, Luke 1:1-56). EN "In the sixth month" starts at 312.9
+    // after the music that follows 1:25; "Then the angel left her" (1:38)
+    // ends at 434.7, then music before 1:39.
+    key: "lumo-luke-1-gabriel",
+    index: 1025,
+    mediaComponentId: "6_GOLuke2601",
+    title: "Gabriel and Mary",
+    film: "lumo",
+    passage: { reference: "Luke 1:26-38", osisRef: "Luke.1.26-Luke.1.38" },
+    window: { startSec: 312.6, lengthSec: 122.9 },
+    // RU «Когда Елизавета была на шестом месяце» starts at 313.45; «И ангел
+    // оставил её» ends at 435.65. RU cue 4 hand-fixed (music, see words.json).
+    windowByLang: { ru: { startSec: 313.3, lengthSec: 123.1 } },
+    // EN 122.9s / 1.05 is ~117s on screen, plus a breath.
+    maxVideoCardSec: 119,
+    videoSpeed: 1.05,
+    filmCaptionStyle: "scroll",
+    filmMark: "lumo",
+    style: "clean",
+    captions: {
+      kind: "file",
+      path: "video-sources/lumo-luke-1-gabriel.en.vtt",
+      byLang: { ru: "video-sources/lumo-luke-1-gabriel.ru.vtt" },
+    },
+  },
+  {
     // The Great Banquet as ONE vertical short devotional (Lyuba, 2026-12-01,
     // story-session-brief rule 17): only Luke 14:18-20, the three excuses.
     // EN "But they all alike began to make excuses" 171.35 to "so I can't

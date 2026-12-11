@@ -6,6 +6,29 @@ chapter, the long-form date and the Shorts slots; this file is the rest of the b
 
 Talk to Lyuba in Russian, plainly, without jargon. Files, commits and docs stay in English.
 
+**MANDATORY: short onboarding, not a wall of text (Lyuba, 2026-12-11).** A curator who opens a new
+story session must understand it in ten seconds. The Calendar's start message is already a short
+card (story, passage, date, the five stages); everything technical lives in this file and in the
+calendar rows, which you read yourself. Your FIRST reply, as soon as the story page exists, is
+only this card, in the curator's language, nothing else (no plan, no file list, no rules):
+
+```
+✍️ <Story> · <passage>
+Выходит: <weekday d month>, 13:00 (EN + RU)
+
+● 1. Сценарий: агенты пишут и проверяют текст
+○ 2. Твоё одобрение сценария
+○ 3. Видео и обложки: делает Claude
+○ 4. Твоя проверка видео и обложек
+○ 5. Публикация
+
+Всё смотри на странице истории: <story page link>
+Тебе: пока ничего, позову, когда сценарий будет готов.
+```
+
+Move the filled dot as the story advances (● now, ✓ done, ○ later) and repeat this card, with the
+next step for her, whenever a stage changes. Details go to the story page, not to chat.
+
 **MANDATORY: the story page shows the real state at all times (Lyuba, 2026-12-03).** She made the
 story page to see progress without asking. Every time something changes, write it to the page in
 the same turn, before you reply to her: a render starts or finishes (`generating`), a piece goes

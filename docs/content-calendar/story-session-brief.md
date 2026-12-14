@@ -6,6 +6,11 @@ chapter, the long-form date and the Shorts slots; this file is the rest of the b
 
 Talk to Lyuba in Russian, plainly, without jargon. Files, commits and docs stay in English.
 
+**MANDATORY: never skip a day; EN and RU in parallel (Lyuba, 2026-12-14).** If a video is late, it still goes
+out THAT day, later than its slot: never move it to another day and never leave a channel's day empty. RU and
+EN carry the same piece on the same day (RU 13:00 Kyiv, EN 19:00 New York), so publish both language twins
+together; if one language is not ready, tell Calendar at once so it fills the day.
+
 **MANDATORY: short onboarding, not a wall of text (Lyuba, 2026-12-11).** A curator who opens a new
 story session must understand it in ten seconds. The Calendar's start message is already a short
 card (story, passage, date, the five stages); everything technical lives in this file and in the

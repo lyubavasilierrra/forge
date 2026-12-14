@@ -202,7 +202,9 @@ comment thread.
       whole devotional into one vertical video, 1-2 min, aiming for about 60 s. First test: RU Fig Tree, Nov 25:
       71% stayed to watch, against 50-56% for regular RU Shorts. But reach stopped after day one, and only 16% saw the end.
       1. The opening hook is 3-5 s, as in Fig Tree.
-      2. The film reading is 20-25 s, key verses only.
+      2. The film reading is 20-25 s, key verses only. HARD CAP (Lyuba, 2026-12-14): never more than ~20 s of
+         film in any Short (film-scene Shorts stay within their own ≤30 s rule). Zechariah's short devotional v1 used
+         48 s of LUMO and Lionsgate blocked it; Lyuba also thinks long film stretches hurt views. Cut the film first.
       3. Then one thought, about 20 s. A longer explanation is where viewers left (~0:57).
       4. End on the main question that the title promises, and make it the very last thing on screen. The last card
          can carry the question. Put no extra verse quote or "ask yourself" card after it: Fig Tree ran 40 s past the

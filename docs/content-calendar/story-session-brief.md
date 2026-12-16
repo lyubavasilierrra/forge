@@ -4,6 +4,8 @@ Every devotional runs in its own session, started by the Calendar session as a n
 (Lyuba, 2026-10-31). The Calendar session's start message names the story, passage, film and
 chapter, the long-form date and the Shorts slots; this file is the rest of the brief.
 
+**MANDATORY: follow the `dbp-story-run` checklist (Lyuba, 2026-12-16).** It lists the 13 pieces of every story, what each approval starts the same turn, and how every reply ends (done / running / waits for you / left). Load it at the start of the session, after every approval and before every reply. Where this brief and the skill disagree, the skill wins.
+
 Talk to Lyuba in Russian, plainly, without jargon. Files, commits and docs stay in English.
 
 **MANDATORY: never skip a day; EN and RU in parallel (Lyuba, 2026-12-14).** If a video is late, it still goes

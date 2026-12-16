@@ -4,6 +4,7 @@ Claude skills that let a language team run the Daily Bible Pause workflow withou
 
 | Skill                        | Who uses it    | What it covers                                                                                                                                                      |
 | ---------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dbp-story-run`              | story sessions | THE checklist: the 13 pieces of every story, what each approval starts, the page as checklist, the end of every reply (what's done / running / waits / left)        |
 | `dbp-script`                 | story owner    | the English master script: shape, writing rules, review doc, checklist                                                                                              |
 | `dbp-language-adaptation`    | language teams | the frozen-meaning rule, review flow, Russian rules                                                                                                                 |
 | `dbp-shorts`                 | everyone       | which Shorts (max 4) and the rules every Short follows                                                                                                              |

@@ -35,6 +35,8 @@ function timeToSeconds(ts: string): number | null {
 }
 
 /** Parse .srt or .vtt into cues (format auto-detected by the arrow line). */
+import { gunzipSync } from "node:zlib"
+
 import { normalizeCaptionNames } from "./caption-name-spelling"
 
 export function parseSubtitles(raw: string): SubtitleCue[] {
@@ -493,6 +495,21 @@ export type ArclightMediaInfo = {
  * fetch below — moved here so neither has to duplicate the request/parse.
  * Throws on a non-OK response; callers decide how to treat that.
  */
+/**
+ * Arclight sometimes answers with a gzip body but no Content-Encoding header
+ * (seen 2026-12-17), so fetch hands the raw bytes to JSON.parse and the render
+ * dies with "Unexpected token". Sniff the gzip magic bytes and inflate first.
+ */
+async function readJsonMaybeGzipped(r: Response): Promise<unknown> {
+  if (typeof r.arrayBuffer !== "function") return r.json()
+  const bytes = Buffer.from(await r.arrayBuffer())
+  const body =
+    bytes.length > 2 && bytes[0] === 0x1f && bytes[1] === 0x8b
+      ? gunzipSync(bytes)
+      : bytes
+  return JSON.parse(body.toString("utf8"))
+}
+
 export async function arclightMediaInfo(
   mediaId: string,
   languageId = 529,
@@ -504,7 +521,7 @@ export async function arclightMediaInfo(
     { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) },
   )
   if (!r.ok) throw new Error(`Arclight ${mediaId}: HTTP ${r.status}`)
-  const j = (await r.json()) as {
+  const j = (await readJsonMaybeGzipped(r)) as {
     downloadUrls?: Record<string, { url: string }>
     subtitleUrls?: Record<string, Array<{ languageId: number; url: string }>>
   }

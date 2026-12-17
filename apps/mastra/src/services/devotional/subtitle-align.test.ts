@@ -1,3 +1,5 @@
+import { gzipSync } from "node:zlib"
+
 import { describe, expect, it } from "vitest"
 
 import {
@@ -500,6 +502,17 @@ describe("quoteTranscript", () => {
 })
 
 describe("arclightMediaInfo", () => {
+  it("reads a gzip body sent without a Content-Encoding header", async () => {
+    const gz = gzipSync(
+      JSON.stringify({
+        downloadUrls: { high: { url: "https://dl/high.mp4" } },
+      }),
+    )
+    const fetchFn = async () => new Response(gz, { status: 200 })
+    const info = await arclightMediaInfo("6_GOLuke2601", 529, { fetchFn })
+    expect(info.downloadApiUrl).toBe("https://dl/high.mp4")
+  })
+
   function jsonFetch(body: unknown, ok = true, status = 200) {
     return async () =>
       ({ ok, status, json: async () => body }) as unknown as Response

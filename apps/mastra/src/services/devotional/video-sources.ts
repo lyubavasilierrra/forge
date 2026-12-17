@@ -787,12 +787,15 @@ const SOURCES: VideoSource[] = [
     title: "Mary Visits Elizabeth",
     film: "lumo",
     passage: { reference: "Luke 1:39-56", osisRef: "Luke.1.39-Luke.1.56" },
-    window: { startSec: 456.4, lengthSec: 129.2 },
-    // RU «Вскоре после этого Мария собралась» starts at 456.2; «возвратилась
-    // домой» ends at 585.35.
-    windowByLang: { ru: { startSec: 456.0, lengthSec: 129.8 } },
-    // EN 129.2s / 1.05 is ~123s on screen, plus a breath.
-    maxVideoCardSec: 125,
+    // Cut 2026-12-17 (Lyuba: the whole video under 5 min): from the greeting
+    // and the leap (1:41, EN 468.9) to "sent the rich away empty" (1:53, EN
+    // ends 564.75). The arrival (1:39-40) and 1:54-56 are left out.
+    window: { startSec: 468.6, lengthSec: 96.7 },
+    // RU «Когда Елизавета услышала приветствие» starts at 469.2; «а богатых
+    // отослал ни с чем» ends at 561.45.
+    windowByLang: { ru: { startSec: 469.0, lengthSec: 93.4 } },
+    // EN 96.7s / 1.05 is ~92s on screen (less after removeInternalGaps).
+    maxVideoCardSec: 95,
     videoSpeed: 1.05,
     filmCaptionStyle: "scroll",
     filmMark: "lumo",

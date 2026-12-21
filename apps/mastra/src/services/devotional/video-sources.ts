@@ -807,6 +807,35 @@ const SOURCES: VideoSource[] = [
     },
   },
   {
+    // Simeon (Luke 2:21-35), same LUMO segment as John Is Born (6_GOLuke2602,
+    // Luke 1:57-2:40). EN "On the eighth day" (2:21) starts at 387.75 after
+    // the shepherds' return; "a sword will pierce your own soul too" (2:35)
+    // ends at 513.35, "There was also a prophet, Anna" (2:36) at ~514.4.
+    // A music gap 396.8-405.5 (between 2:21 and 2:22) is the film's own.
+    // Index 1028; Anna (Luke 2:36-38) is left 1029.
+    key: "lumo-luke-2-simeon",
+    index: 1028,
+    mediaComponentId: "6_GOLuke2602",
+    title: "Simeon",
+    film: "lumo",
+    passage: { reference: "Luke 2:21-35", osisRef: "Luke.2.21-Luke.2.35" },
+    window: { startSec: 387.3, lengthSec: 126.4 },
+    // RU «На восьмой день» starts at 386.8; «тайные мысли многих людей»
+    // ends at 510.75, «Там находилась также пророчица Анна» at ~513.7.
+    windowByLang: { ru: { startSec: 386.4, lengthSec: 124.8 } },
+    // EN 126.4s / 1.05 is ~120s on screen, plus a breath.
+    maxVideoCardSec: 123,
+    videoSpeed: 1.05,
+    filmCaptionStyle: "scroll",
+    filmMark: "lumo",
+    style: "clean",
+    captions: {
+      kind: "file",
+      path: "video-sources/lumo-luke-2-simeon.en.vtt",
+      byLang: { ru: "video-sources/lumo-luke-2-simeon.ru.vtt" },
+    },
+  },
+  {
     // Gabriel and Mary (Luke 1:26-38), same LUMO segment as Zechariah
     // (6_GOLuke2601, Luke 1:1-56). EN "In the sixth month" starts at 312.9
     // after the music that follows 1:25; "Then the angel left her" (1:38)

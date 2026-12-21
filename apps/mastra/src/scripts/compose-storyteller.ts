@@ -535,6 +535,24 @@ const STORIES: Record<
     ],
     out: "Elizabeth",
   },
+  "lumo-luke-2-simeon": {
+    // No setting: the card opens on "On the eighth day" (2:21); the shepherds
+    // before it are their own episode. Text for this story comes from the JF
+    // Sermon Project scenes 008 and 009 (Drive), not the corpus; the terms
+    // are here for checks only.
+    terms: [
+      "Simeon",
+      "Purification",
+      "Circumcision",
+      "Turtledove",
+      "Pigeon",
+      "Firstborn",
+      "Consolation",
+      "Temple",
+      "Nunc Dimittis",
+    ],
+    out: "Simeon",
+  },
   "jesus-28": {
     // No setting: the card opens on the street and Jesus' question, which is
     // 13:18 itself; the healing of the bent woman before it (13:10-17) is

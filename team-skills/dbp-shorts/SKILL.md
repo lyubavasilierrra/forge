@@ -22,13 +22,13 @@ The Shorts are written together with the long-form script and approved with it, 
 
 - **They follow the long form.** When the long-form script changes, every Short's script is re-read and updated in the same turn, in every language, without the owner asking. A Short already voiced or cut from the old text is re-cut.
 - **Literally true.** Every card and line matches the passage and the long form. Lines are taken from the approved long form, never newly invented, except the hook and the question of the short devotional.
-- **Film length (Content ID).** Never more than about 20 s of moving film in a Short, backdrop included. Only the film-scene Short may run to 30 s. A Short with 48 s of film was blocked worldwide. Check the film seconds in the manifest before upload.
+- **Film length (Content ID).** The film part WITH ITS SOUND is at most about 20 s (the film-scene Short up to 30 s). A Short with 48 s of film-with-sound was blocked worldwide. The silent moving backdrop under the hook and the thought is allowed on top of that (owner, Dec 21 2026: moving film, never stills; the higher Content ID risk is accepted).
 - **Film speed.** Film plays at ×1.0 in every Short. The ×1.05 speed-up belongs to long forms only: a Short cut from a long-form pack inherits it, so set it back.
 - **Voice speed.** Narration plays at ×1.2 in Shorts (the long form's pace feels slow here).
 - **Sound.** Every Short except the film scene carries the long form's own music bed, 18 to 20 dB under the voice, each Short starting at a different part of the bed. The film scene keeps the film's sound from its first second to its last.
 - **Safe zone (9:16, 1080×1920).** Text ends by x = 920 (the like and comment rail), nothing below y = 1440, nothing under the top status strip, the lower third stays light. Measure on frames, never by eye.
 - **Faces.** Every shot is cropped so no face is half off the edge and no text lies on a face or mouth. If automatic cropping fails, set the crop per shot by hand.
-- **The picture never freezes.** Where film seconds run out, use slow push-ins (3 to 5% zoom, a gentle pan) on 3 or 4 stills from inside the scene, crossfading every 8 to 10 s.
+- **The picture always moves.** Backdrops are moving footage from the story's OWN scene (slowed to ×0.7), never still frames or push-ins on stills (owner, Dec 21 2026: «С чего ты взял, что мы теперь показываем статичные кадры?»). Take backdrop footage only from the scene itself: set the source range exactly (`--bg-to`), because a whole film chapter also holds earlier scenes (The Shepherds showed the Annunciation under the reflection).
 - **No repeats inside a story.** Each Short asks its own question from its own angle. Put the titles and first description lines of the story's Shorts side by side, per language; if two share the question or the main words, rewrite the later one. (Three same-question Shorts in a row got 1,843 views, then 15, then 20.)
 - **Same set in every language.** The owner picks the set; each language adapts the words (`dbp-language-adaptation`). The same piece goes out on the same day in every language.
 - **Stills before a full render** for any new card or look.
@@ -41,7 +41,9 @@ The long form in about a minute or two, for viewers who will not open the long v
 
 **Shape:** kinetic hook (2 lines, voice A) → film at ×1.0 with its own sound → the one thought → the question as the last card and last spoken line. Nothing after the question.
 
-- Film captions use the long form's style: the scrolling Scripture quote with verse numbers, not karaoke. The film plays in a window in the top half with the Scripture block on the dark band under it, so the text never crosses a face.
+- **Copy the last approved short devotional** (John Is Born v2, Dec 21 2026) for look and settings, never an older story's script or a default.
+- The hook plays over the MUTED film footage that leads straight into the film part, so it runs on without a seam. Never a still frame with a wall of text. One sentence per card (two sentences = two cards). The hook text never touches the logo; the logo is small, at the top.
+- The film fills the whole 9:16 frame, as in the long form. NEVER a film window with a dark band or box under it (The Shepherds v1, Dec 21 2026: «совсем другой внешний вид... видеоклип сломан»). Film captions use the long form's style, the scrolling Scripture quote with verse numbers, a little below the middle. On a close-up where the text would cross a face or mouth, zoom that shot so the face sits above the text.
 - The thought's text sits low, about 65% down the screen, above the bottom controls. Never mid-screen over faces.
 - Mix: voice about −19 LUFS; music about 20 dB under it; film sound at the voice's level. A quiet take is raised on its own, never by raising the whole file.
 - Only the hook and the question are newly voiced; every other sentence reuses the long form's recording.
@@ -72,7 +74,7 @@ The thought of the devotional, on its own, for someone who has not seen the stor
 - 3 or 4 weighty phrases are set larger in a serif italic; the last one is the payoff, the largest, in gold. No single word left hanging on a line.
 - The backdrop shows Jesus speaking with people, never a bystander filling the frame. If the story's clip has too little of Him, take a shot from a neighbouring chapter of the same film, slowed to half speed. Crop each shot by hand around the faces.
 - No commentary credit on screen unless the lines really come from the commentary paragraphs.
-- The last on-screen line, after the closing thought and inside the safe zone, is the share line: "Share this video with someone who needs to know it." (Russian: «Поделитесь этим видео с тем, кому это важно знать».) The owner may ask for a subscribe line instead.
+- The last on-screen line, after the closing thought and inside the safe zone, is the share line: "Share this video with someone who needs to know it." (Russian: «Поделитесь этим видео с тем, кому это важно знать».) The owner may ask for a subscribe line instead: EN "Subscribe for your daily Gospel.", RU «Подпишись на Евангелие дня.» (never «читать»).
 
 ## 4. Insight (only when the calendar gives it a day)
 
@@ -94,9 +96,10 @@ One history or original-language fact, told as a short explainer. About one stor
 
 1. One frame per card or caption change, at full size: no text past the safe zone, no cut word, no text on a face, every face inside the crop.
 2. A frame sheet to the very last frame: no frozen picture, no 1 to 2 s fragment of another shot at the end, the hold after the last card is 2 s or less.
-3. Film seconds counted (20 s, or 30 s for the film scene).
+3. Film-with-sound seconds counted (20 s, or 30 s for the film scene). The film ends on the last spoken word + 0.6 s at most: the last word whole (John: «Бога» was cut), and not one syllable of the next verse.
 4. Sound: exactly one audio stream; the film voice in sync with the highlighted words on the FINAL file (not only the pack); music audible but under the voice; no silent second in a film scene.
 5. Russian: headings and verse addresses in Russian («От Луки»), not "Luke".
 6. Titles and first description lines compared with the story's other Shorts.
+7. The checks in `dbp-story-run` → "Before any video goes on the page" (music bed, logo, backdrop range, verse cards).
 
 Publishing, titles and captions: `dbp-publishing` and `daily-bible-pause-captions`.

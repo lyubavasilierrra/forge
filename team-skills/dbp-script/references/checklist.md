@@ -24,6 +24,12 @@ These are the misses the owner has had to catch by hand. Check every one.
 ## Ending
 
 - [ ] Conclusion gathers the piece and inspires; not a step, not a summary.
+- [ ] The question on the first card (or in the hook) is answered in plain words by the conclusion and by the last card. Read the first card and the last card side by side (owner, Dec 21 2026: «Ты задаёшь вопрос в начале видео, отвечаешь ли ты на него?»; «хук должен перекликаться с концовкой»).
+- [ ] No word or its forms three times in neighbouring sentences (owner: «3 раза слово "рассказали" в 3 предложениях подряд»). Read each paragraph aloud in every language.
+- [ ] No sentence that only repeats the one before it or adds nothing (owner: «пустые слова и повторение»). Cut it.
+- [ ] No strained image and no object doing what it cannot do (owner: «как ясли могут на кого-то указывать», «странное предложение»). Say it the way a person would say it to a friend.
+- [ ] The conclusion's last line is not a stock phrase (owner on «И ты тоже можешь Его найти»: «подбери что-то менее банальное»). It turns this story's own image toward the viewer.
+- [ ] No claim stronger than the passage allows (owner: «слегка радикально»).
 - [ ] Closing verse: exact BSB text, read in context, about 35 words or fewer, not echoing the reflection word for word.
 - [ ] Question: one, personal, not yes/no.
 - [ ] Prayer: an invitation; asks only what a person can sincerely ask.

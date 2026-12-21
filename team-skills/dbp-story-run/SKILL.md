@@ -17,7 +17,7 @@ Each story has these 13 pieces, in EN and RU unless marked. FB and IG reuse the 
 | 1   | Long-form script                                        | yes                     | voice + render                                                 |
 | 2   | Covers, 3 per language (A story, B question, C paradox) | (cover words)           | `dbp-covers`, then on the page                                 |
 | 3   | Long-form titles, description                           | yes                     | captions file                                                  |
-| 4   | Short devotional                                        | yes                     | cut + voice, ≤ ~20 s of film                                   |
+| 4   | Short devotional                                        | yes                     | cut + voice, ≤ ~20 s film with sound, moving backdrop          |
 | 5   | Film-scene Short                                        | yes                     | cut, ≤ 30 s film                                               |
 | 6   | Reflection Short                                        | yes                     | cut + voice                                                    |
 | 7   | Shorts titles + descriptions                            | yes                     | captions files (YT, FB, IG)                                    |
@@ -68,6 +68,14 @@ The curator should never be the one who catches these. Check the FINAL file, not
 5. Each language: headings and verse addresses in that language.
 6. Long form: 8:00 or less, and it ends within 20 s of the prayer's last word (YouTube's end screen).
 7. Shorts: the extra checks in `dbp-shorts`.
+8. Music bed: read the bed library's usage log first. Never a retired bed (`_retired/`, e.g. 11-santur-pad), never the bed of the neighbouring episode. Take the bed name from the log, never from an older story's script.
+9. Logo: made with the shared logo script (`_assets/scripts/logo-overlay.sh`, Shorts `logo-overlay-short.sh`), small, at the top, no text touching it. Never rebuild it by hand. Look at the frame at 2.5 s.
+10. Film end: the film window ends on the last spoken word + 0.6 s at most. Transcribe the window's last 5 s: the last word is whole and not one syllable of the next verse is heard.
+11. Verse cards: a card is on screen only during the sentences that speak about that verse (about 3 s). Check each card's on and off time against the subtitles.
+12. Backdrop under the reflection: only footage from this story's own scene. Look at a frame every 10 s of the reflection: no other scene of the chapter (The Shepherds showed the Annunciation).
+13. Look and settings copied from the LAST approved story's final version, never from an older script or a default.
+
+**When the curator's note is about something a rule could have prevented, write the rule into the skill in the same turn** (the installed copy and the `team-skills/` copy), then fix the video. A rule that lives only in one session's memory comes back as the same mistake in the next story (Dec 21 2026: stills, the film window, the retired bed, the big logo all returned this way).
 
 Review media go on the story page, never into chat.
 

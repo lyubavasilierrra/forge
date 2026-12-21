@@ -553,6 +553,23 @@ const STORIES: Record<
     ],
     out: "Simeon",
   },
+  "lumo-luke-2-anna": {
+    // No setting: the card opens on "There was also a prophet, Anna" (2:36);
+    // Simeon before it is its own episode. Text comes from the JF Sermon
+    // Project scene 010 (Drive), not the corpus; the terms are for checks.
+    terms: [
+      "Anna",
+      "Phanuel",
+      "Penuel",
+      "Asher",
+      "Widow",
+      "Prophetess",
+      "Fasting",
+      "Redemption",
+      "Temple",
+    ],
+    out: "Anna",
+  },
   "jesus-28": {
     // No setting: the card opens on the street and Jesus' question, which is
     // 13:18 itself; the healing of the bent woman before it (13:10-17) is

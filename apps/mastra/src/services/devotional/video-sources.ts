@@ -836,6 +836,34 @@ const SOURCES: VideoSource[] = [
     },
   },
   {
+    // Anna (Luke 2:36-38), same LUMO segment as Simeon (6_GOLuke2602). EN
+    // "There was also a prophet, Anna" starts at 515.85 (level onset; Simeon's
+    // "your own soul too" ends 512.8, the window opens on Mary and Joseph
+    // walking, no Simeon on screen); "the redemption of Jerusalem" ends at
+    // 549.1, then music to "When Joseph and Mary" (2:39) at ~552.5.
+    key: "lumo-luke-2-anna",
+    index: 1029,
+    mediaComponentId: "6_GOLuke2602",
+    title: "Anna",
+    film: "lumo",
+    passage: { reference: "Luke 2:36-38", osisRef: "Luke.2.36-Luke.2.38" },
+    window: { startSec: 515.3, lengthSec: 34.5 },
+    // RU «Там находилась также пророчица Анна» starts at 515.2 (level
+    // onset); «избавления для Иерусалима» ends at 548.1.
+    windowByLang: { ru: { startSec: 514.7, lengthSec: 34.1 } },
+    // EN 34.5s / 1.05 is ~33s on screen, plus a breath.
+    maxVideoCardSec: 35,
+    videoSpeed: 1.05,
+    filmCaptionStyle: "scroll",
+    filmMark: "lumo",
+    style: "clean",
+    captions: {
+      kind: "file",
+      path: "video-sources/lumo-luke-2-anna.en.vtt",
+      byLang: { ru: "video-sources/lumo-luke-2-anna.ru.vtt" },
+    },
+  },
+  {
     // Gabriel and Mary (Luke 1:26-38), same LUMO segment as Zechariah
     // (6_GOLuke2601, Luke 1:1-56). EN "In the sixth month" starts at 312.9
     // after the music that follows 1:25; "Then the angel left her" (1:38)

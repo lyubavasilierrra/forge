@@ -1,0 +1,13 @@
+{
+  "note": "Per-cue word start times (s), whisper.cpp small -dtw small per speech burst on the isolated dialogue (dialoguenhance centre channel), first word on the burst start, 2026-12-21, aligned to the cue words with difflib.",
+  "cues": [
+    [166.95, 166.99, 167.43, 168.62, 169.28, 169.94, 170.59],
+    [171.25, 171.62, 172.15, 172.39, 172.82],
+    [173.97, 174.08, 174.64, 175.54, 176.21],
+    [183.6, 184.1, 184.18, 184.69, 185.5],
+    [187.67, 188.34, 189.02, 189.89],
+    [197.4, 197.43, 198.35, 198.79, 199.63, 199.71, 200.26],
+    [200.93, 201.66, 201.75],
+    [202.8, 202.82, 203.69, 204.35, 204.9, 205.01, 205.89]
+  ]
+}

@@ -116,6 +116,24 @@ export type ChapterEpisode = {
 
 export const JESUS_FILM_PASSAGES: ChapterPassage[] = [
   {
+    // "The Shepherds" (Luke 2:8-20), story session Dec 21 2026, long form
+    // Dec 25. Subtitle- and whisper-checked (Arclight EN + RU, 2026-12-21):
+    // the window opens on the shepherd with his flute (2:46), "Now there were
+    // some shepherds" 2:48.9, the angel and the glory 2:53-3:01, "your Savior
+    // was born" 3:04-3:16, the shepherds at the manger 3:17-3:27. It ends at
+    // 3:29.0: the RU dub starts the next scene's narration ("По прошествии
+    // 8 дней", the circumcision) at 3:29.3, and the GNT credit card follows
+    // at ~3:35. Both dubs share the clock.
+    index: 2,
+    osisRef: "Luke.2.8-Luke.2.20",
+    reference: "Luke 2:8-20",
+    mood: "awe",
+    themes: ["savior", "shepherds", "humility", "good news", "joy"],
+    clipStartSec: 166,
+    clipLengthSec: 43,
+    maxVideoCardSec: 44,
+  },
+  {
     index: 5,
     osisRef: "Luke.4.1-Luke.4.13",
     reference: "Luke 4:1-13",

@@ -66,7 +66,14 @@ The strongest pattern is the same setup → turn used in captions, compressed:
 - Title = `<search phrase + our hook> | <passage>`, the phrase in the first ~40 characters. If the phrase is a question, the title is that question. Every word literally true to the passage.
 - English titles never contain "devotional" (search reads it as songs) or "The Chosen". Russian titles never start with «Почему Пётр…»; never «сотник» on its own.
 - Description, first two lines: the search phrase, the story's other common names and the passage; Russian names «Евангелие от Луки, глава N». Then a parallel-passages line if the story is in other Gospels ("Also in Matthew 20:29–34 and Mark 10:46–52."). No keyword lists.
-- Cover text: 2–4 words, for recognition, never a repeat of the title.
+- Cover text: 2–4 words, for recognition, never a repeat of the title. Each of the three covers gets its own paired title that adds to the cover's words.
+
+**Search rules for Shorts titles (since Nov 18, 2026):**
+
+- Title = `<hook> | <passage>`. The passage is written out; never a hashtag in its place.
+- Jesus' known line and the traditional name of the story are used word for word, because that is what people type.
+- The Shorts of one story never share a question or their main words. Compare the titles and first description lines of all of a story's Shorts before they are scheduled.
+- The word is "reflection" (Russian «размышление»), never "sermon" («проповедь»).
 
 **Avoid:**
 
@@ -128,6 +135,8 @@ Structure:
 
 Roughly 40–70 words total. `#Shorts` goes in every Shorts description.
 
+**First line (since Nov 18, 2026):** the story's common name or Jesus' line, the passage, and what the video is, in one sentence: "<name or line> (<passage>), read aloud with a short reflection, from the <film>." Russian: «… чтение и короткое размышление по фильму …». A Short that does not say "Watch the full devotional" on screen names the full devotional in its first or second line.
+
 Don't paste the Instagram caption in unchanged. The rhythm that works with Instagram's line breaks reads oddly here, and the Instagram CTA is wrong for YouTube.
 
 ---
@@ -152,12 +161,15 @@ Structure:
 2:40 A question to sit with
 
 [Series line:]
-Daily Bible Pause: short Bible devotionals for real life. Pause. Watch. Reflect. Pray.
+Daily Bible Pause: short Bible devotionals for real life.
+Bible story → Reflection → Prayer
 
 [CTA — subscribe, plus where else to find the series]
 
 [Hashtags — 3–5]
 ```
+
+After the series line come the credits, once: the film (LUMO or the JESUS film, Jesus Film Project), the Scripture translation with its licence, and the reflection's source with the year first published. No line about AI anywhere, and YouTube's "altered or synthetic content" stays No.
 
 Roughly 120–200 words before the hashtags. Only include chapters when you actually know the timestamps; never invent them. If timestamps aren't in the input, leave the block out rather than guessing.
 

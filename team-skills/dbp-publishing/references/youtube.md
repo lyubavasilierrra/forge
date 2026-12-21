@@ -61,7 +61,7 @@ A Short can show as a draft right after scheduling. Reload before you worry.
 
 Use `youtube.com/@<handle>/posts`; the posts page in Studio errors.
 
-1. Write the text. For an image, press the Image button and upload into the new file input. Don't upload twice: two images turn the post into a carousel. For a quiz, fill each answer through `find` references (coordinates move when the question wraps), then mark the correct answer and write the explanation.
+1. For an image, press the Image button FIRST (on an empty composer) so the dropzone opens, then upload into the dropzone's file input (find: "file input inside the image dropzone"), check the thumbnail shows, and only then type the text. Typing first and then pressing Image showed no dropzone and the upload went nowhere (Dec 9). Don't upload twice: two images turn the post into a carousel. For a quiz, fill each answer through `find` references (coordinates move when the question wraps), then mark the correct answer and write the explanation.
 2. Arrow next to Post → Schedule post → date → time (e.g. 10:00 AM) → Schedule.
 3. Wait about 5 s before you navigate away: a post was lost by leaving at once. Read it back in the Scheduled tab (`ytd-backstage-post-thread-renderer`).
 

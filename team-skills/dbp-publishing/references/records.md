@@ -33,7 +33,7 @@ SCHEDULED <YYYY-MM-DD HH:MM> | <EN/RU/…> | <piece> | <platform> | <url or "no 
 LIVE      <YYYY-MM-DD HH:MM> | <EN/RU/…> | <piece> | <platform> | <url or "no link">
 ```
 
-Piece tokens: `long`, `short-reflection`, `short-film`, `short-intro`, `short-insight`, `quiz-post`, `verse-post`, `amen-post`, `story-link` (the Meta Story with a link sticker). Platforms: `YouTube`, `Facebook`, `Instagram`, `YouTube community`. Facebook and Instagram get separate LIVE lines, because their URLs differ. Times are in the team time zone.
+Piece tokens: `long`, `short-devotional`, `short-film`, `short-reflection`, `short-insight`, `amen-post`, `story-link` (the Meta Story with a link sticker). Platforms: `YouTube`, `Facebook`, `Instagram`, `YouTube community`. Facebook and Instagram get separate LIVE lines, because their URLs differ. Times are in the team time zone.
 
 ## 3. Calendar: collection `posts`
 

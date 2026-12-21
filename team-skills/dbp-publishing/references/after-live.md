@@ -19,7 +19,7 @@ Some steps cannot be done while a post is only scheduled. Each one stays PENDING
 | Every Short of the story | Related video           | PENDING until the long form is public: the picker lists only public videos. At the long form's go-live time + 15 min, set it on every Short of the story (`youtube.md`, Shorts step 5) and read it back |
 | Short                    | Own like                |                                                                                                                                                                                                         |
 | Meta reel                | Story with link sticker | Post a Facebook + Instagram Story with a link sticker to the long form. Log it as `LIVE …                                                                                                               | <lang> | story-link | Facebook and Instagram | no link` |
-| Meta reel                | Own like                | On Instagram, also repost intro reels to the profile, if the team does that                                                                                                                             |
+| Meta reel                | Own like                |                                                                                                                                                                                                         |
 | Every piece              | Live link               | Add a `LIVE` line to the story log, set the story page row to `live` + URL, and send the calendar any new Meta links (`records.md`)                                                                     |
 
 ## Scene link for the pinned comment

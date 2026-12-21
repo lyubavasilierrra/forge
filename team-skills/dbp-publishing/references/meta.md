@@ -23,3 +23,6 @@ Go to Business Suite → Create reel and post to `{{META_TARGET}}`. Use one reel
 - **Rescheduling or editing a scheduled or live post:** ask the person first. The scheduled list has no Reschedule button. Drag the card in the Planner. The new time must be at least 20 minutes ahead.
 - **Facebook Tags can't be added** to an already scheduled post. Fill them before you schedule.
 - **Discard unsent drafts.** An unsent composer draft confuses the next reel. Discard it before you start.
+
+- **When the per-platform captions won't separate (Dec 2026):** in the composer the Facebook and Instagram boxes can mirror each other, and a script insert can save Instagram empty ("Your reel" on the scheduled list). What works: schedule with the Facebook caption, then on the scheduled list open the Instagram row → ⋯ → Manage post → Edit reel. Click the box, clear it with real keys (cmd+A, Backspace), then send a JS paste event with the Instagram caption. Never use execCommand delete/insertText or press Esc in that dialog: it shows "Reel details are temporarily unavailable" or "Exit without saving?". Next keeps the date and time; Schedule saves. Wait about 30 s, reload and read the row back.
+- **Tags:** on this account the Tags field says "only available for posts to a Facebook Page". Skip it.

@@ -9,7 +9,7 @@ Use in order, continuing from the last number in the log.
 3. Аминь! Благодарим, что смотрите это видео вместе с нами.
 4. Аминь! До встречи на следующей паузе.
 5. Аминь 🙏 Спасибо за просмотр!
-6. Аминь! Спасибо, что вы с Daily Bible Pause.
+6. Аминь! Спасибо, что вы с нами.
 7. Аминь 🙏 Как хорошо, что это видео вас нашло.
 8. Аминь! Спасибо, что заглянули сегодня.
 9. Аминь 🙏 Благословений вам!
@@ -29,5 +29,7 @@ Use in order, continuing from the last number in the log.
 10. Amen! Thanks for watching and for your comment.
 
 ## A new language
+
+When the list starts to feel familiar to regular commenters, write 10 new texts and retire the old ones.
 
 Write 10 short, warm texts in the same spirit (thanks, welcome, "see you at the next pause"), no dashes, no promise to pray, and get the story owner's OK before the first use.

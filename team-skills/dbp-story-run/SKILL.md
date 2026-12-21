@@ -12,21 +12,21 @@ Everything else is Claude's job and starts on its own. The curator should never 
 
 Each story has these 13 pieces, in EN and RU unless marked. FB and IG reuse the EN files.
 
-| #   | Piece                                            | Text approved in step 2 | Made by Claude in step 3                                       |
-| --- | ------------------------------------------------ | ----------------------- | -------------------------------------------------------------- |
-| 1   | Long-form script                                 | yes                     | voice + render                                                 |
-| 2   | Covers, 3 per language                           | (cover words)           | `dbp-covers`, then on the page                                 |
-| 3   | Long-form titles, description                    | yes                     | captions file                                                  |
-| 4   | Short devotional                                 | yes                     | cut + voice, ≤ ~20 s of film                                   |
-| 5   | Film-scene Short                                 | yes                     | cut, ≤ 30 s film                                               |
-| 6   | Reflection Short                                 | yes                     | cut + voice                                                    |
-| 7   | Shorts titles + descriptions                     | yes                     | captions files (YT, FB, IG)                                    |
-| 8   | Community post (Amen image)                      | yes                     | square 1080x1080 image + caption, EN + RU                      |
-| 9   | Long-form YouTube publish                        | —                       | upload, A/B/C test, subtitles, cards, end screen               |
-| 10  | Shorts publish (3 × YT EN, 3 × YT RU, 3 × FB+IG) | —                       | schedule at the calendar slots                                 |
-| 11  | Community post publish                           | —                       | schedule 10:00 Kyiv, EN + RU                                   |
-| 12  | Post-live steps                                  | —                       | pinned comment (long), Related video (every Short), LIVE lines |
-| 13  | Cleanup                                          | —                       | work files to the trash, lock removed, tabs closed             |
+| #   | Piece                                                   | Text approved in step 2 | Made by Claude in step 3                                       |
+| --- | ------------------------------------------------------- | ----------------------- | -------------------------------------------------------------- |
+| 1   | Long-form script                                        | yes                     | voice + render                                                 |
+| 2   | Covers, 3 per language (A story, B question, C paradox) | (cover words)           | `dbp-covers`, then on the page                                 |
+| 3   | Long-form titles, description                           | yes                     | captions file                                                  |
+| 4   | Short devotional                                        | yes                     | cut + voice, ≤ ~20 s of film                                   |
+| 5   | Film-scene Short                                        | yes                     | cut, ≤ 30 s film                                               |
+| 6   | Reflection Short                                        | yes                     | cut + voice                                                    |
+| 7   | Shorts titles + descriptions                            | yes                     | captions files (YT, FB, IG)                                    |
+| 8   | Community post (Amen image)                             | yes                     | square 1080x1080 image + caption, EN + RU                      |
+| 9   | Long-form YouTube publish                               | —                       | upload, A/B/C test, subtitles, cards, end screen               |
+| 10  | Shorts publish (3 × YT EN, 3 × YT RU, 3 × FB+IG)        | —                       | schedule at the calendar slots                                 |
+| 11  | Community post publish                                  | —                       | schedule 10:00 Kyiv, EN + RU                                   |
+| 12  | Post-live steps                                         | —                       | pinned comment (long), Related video (every Short), LIVE lines |
+| 13  | Cleanup                                                 | —                       | work files to the trash, lock removed, tabs closed             |
 
 A piece is never silently dropped. If a piece is left out, the page says so (`skip` with the reason) and the curator agreed in chat.
 
@@ -56,6 +56,20 @@ The story page's Path shows one tile per step (`script`, `cover`, `long`, `short
 - `generating: true` while making; `waits` doc while the curator reviews; `problem` when broken; `skip` with a reason when left out.
 - A `publish` row per piece × platform, status uploaded / scheduled / live.
 - Write the page in the same turn as the change, before replying.
+
+## Before any video goes on the page
+
+The curator should never be the one who catches these. Check the FINAL file, not the working pack:
+
+1. One full-size frame per text change: nothing cut, nothing past the edge, no text on a face, every face inside the crop.
+2. A frame sheet to the last frame: no frozen picture, no stray fragment of another shot at the end.
+3. Sound: exactly one audio stream; the first seconds and the last seconds listened to; music under the voice; the film's last word audible.
+4. Film captions in sync with the film voice.
+5. Each language: headings and verse addresses in that language.
+6. Long form: 8:00 or less, and it ends within 20 s of the prayer's last word (YouTube's end screen).
+7. Shorts: the extra checks in `dbp-shorts`.
+
+Review media go on the story page, never into chat.
 
 ## Every reply ends the same way
 

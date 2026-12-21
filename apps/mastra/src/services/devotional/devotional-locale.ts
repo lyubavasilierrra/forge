@@ -379,6 +379,9 @@ export const RU_LOCALE: DevotionalLocale = {
   // Combining acute accent (U+0301) forces the correct stress for the voice.
   // "стоит" is phrase-scoped (stands, not "is worth"); grow this list as needed.
   stressOverrides: [
+    // The Shepherds RU (2026-12-21, Lyuba): «знаком была кормушка» is the noun
+    // зна́к-ом (instrumental), the voice said знако́м.
+    ["А знаком была", "А зна́ком была"],
     // Not One Sparrow RU (2026-11-09, Lyuba): бо́льший is the comparative
     // ("the greater fear"), воло́с the genitive plural, сто́ит "is worth".
     ["перед большим", "перед бо́льшим"],

@@ -298,6 +298,7 @@ async function main() {
       bgExtendPastEpisode: process.argv.includes("--bg-extend"),
       ...(arg("bg-rate") ? { backdropRate: Number(arg("bg-rate")) } : {}),
       ...(arg("bg-from") ? { backdropFromSec: Number(arg("bg-from")) } : {}),
+      ...(arg("bg-to") ? { backdropToSec: Number(arg("bg-to")) } : {}),
       ...(arg("bg-seam") ? { backdropSeamSec: Number(arg("bg-seam")) } : {}),
       // `--bg-shots`: plan the backdrop shot by shot (no shot twice in a
       // row); `--bg-slow=155,161` slows those shots smoothly (`--bg-slow-speed`,

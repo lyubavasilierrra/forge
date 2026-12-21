@@ -1775,6 +1775,11 @@ export type RenderOptions = {
   /** Start the backdrop's footage here (source seconds) instead of at the
    *  clip window, e.g. to take in a scene's establishing shots. */
   backdropFromSec?: number
+  /** End the backdrop's footage here (source seconds). With it set, the
+   *  backdrop takes EXACTLY `backdropFromSec`..`backdropToSec` (a chapter run
+   *  is not scoped to one scene: The Shepherds' reflection showed the
+   *  Annunciation from the start of chapter 2). */
+  backdropToSec?: number
   /** Seam between backdrop pieces: 0 (default) cuts, > 0 dissolves. */
   backdropSeamSec?: number
   /** Plan the backdrop shot by shot (background-shots.ts): no shot twice in
@@ -2039,12 +2044,50 @@ export type RenderOptions = {
   steps?: boolean
 }
 
+/** The source range the backdrop may draw from. Without `toSec`, the episode
+ *  window (or the whole usable film when unscoped), optionally starting
+ *  earlier at `fromSec`. With `toSec`, exactly `fromSec`..`toSec`, clamped to
+ *  the usable film. */
+export function backdropSourceWindow(o: {
+  scoped: boolean
+  clipStartSec?: number
+  clipLengthSec?: number
+  usableDur: number
+  fromSec?: number
+  toSec?: number
+  extendPastEpisode?: boolean
+}): { bgStart: number; bgWindowLen: number } {
+  const clipBgStart = o.scoped ? (o.clipStartSec ?? 0) : 0
+  if (o.toSec != null) {
+    const bgStart = Math.min(
+      Math.max(0, o.fromSec ?? clipBgStart),
+      Math.max(0, o.usableDur - 1),
+    )
+    const end = Math.min(o.toSec, o.usableDur)
+    return { bgStart, bgWindowLen: Math.max(1, end - bgStart) }
+  }
+  const bgStart =
+    o.fromSec != null
+      ? Math.min(clipBgStart, Math.max(0, o.fromSec))
+      : clipBgStart
+  const bgAvailable = Math.max(1, o.usableDur - bgStart)
+  const bgWindowLen =
+    o.scoped && !o.extendPastEpisode
+      ? Math.min(
+          (o.clipLengthSec ?? bgAvailable) + (clipBgStart - bgStart),
+          bgAvailable,
+        )
+      : bgAvailable
+  return { bgStart, bgWindowLen }
+}
+
 /**
  * The RENDER stage: given the devotional text + produced audio, download and
  * trim the clip (drop the ~8s QR/titles trailer), stage per-card narration and
  * consecutive background slices, build the manifest, and spawn the Remotion
  * render. Returns the MP4 path.
  */
+
 export async function renderDevotionalVideo(
   devo: GeneratedDevotional,
   audio: ProducedDevotionalAudio,
@@ -3289,19 +3332,15 @@ async function renderInStage(
   // vineyard runs on to the road to Jerusalem, the blind men and the entry),
   // and the reflection on the workers must not play over a donkey.
   const scoped = Boolean(options.episode) || Boolean(registered)
-  const clipBgStart = scoped ? (window?.clipStartSec ?? 0) : 0
-  const bgStart =
-    options.backdropFromSec != null
-      ? Math.min(clipBgStart, Math.max(0, options.backdropFromSec))
-      : clipBgStart
-  const bgAvailable = Math.max(1, usableDur - bgStart)
-  const bgWindowLen =
-    scoped && !options.bgExtendPastEpisode
-      ? Math.min(
-          (window?.clipLengthSec ?? bgAvailable) + (clipBgStart - bgStart),
-          bgAvailable,
-        )
-      : bgAvailable
+  const { bgStart, bgWindowLen } = backdropSourceWindow({
+    scoped,
+    clipStartSec: window?.clipStartSec,
+    clipLengthSec: window?.clipLengthSec,
+    usableDur,
+    fromSec: options.backdropFromSec,
+    toSec: options.backdropToSec,
+    extendPastEpisode: options.bgExtendPastEpisode,
+  })
   const bgLen = Math.min(bgTimelineSec, bgWindowLen)
   manifest.bgFile = "bg.mp4"
   // Pin the held beats the composition adds to the first/last card, so its

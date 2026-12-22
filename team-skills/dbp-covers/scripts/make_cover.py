@@ -284,6 +284,11 @@ def look_c(img, a):
     lh = size * 1.12
     # the turn may be a touch smaller than the setup so a long one still fits
     kf, ksize, _ = fit_lines(d, [key or "X"], "Inter", 900, size, max_w, -0.02, 56)
+    # one size for setup and turn (owner, Dec 21 2026): mixed sizes look broken
+    if key and ksize < size:
+        size = ksize
+        f = font("Inter", 900, size)
+        lh = size * 1.12
     lab = font("Inter", 600, 42)
     draw_text(d, (x, y), a.label.upper(), lab, ORANGE, 42 * 0.06)
     ty = y + 65
@@ -303,7 +308,8 @@ def look_c(img, a):
             draw_text(d, (x, ky), key, kf, WHITE, -ksize * 0.02)
     img = shadowed(img, layer, 16, 0.30)
     if a.season:
-        img = season_label(img, a.season, 788, ORANGE, 500, 0.9)
+        # text moved down (--shift) would meet the bottom line: then it goes to the top (owner, Dec 21 2026)
+        img = season_label(img, a.season, 64 if a.shift > 0 else 788, ORANGE, 500, 0.9)
     return img
 
 

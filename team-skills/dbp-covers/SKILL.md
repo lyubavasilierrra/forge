@@ -33,6 +33,7 @@ python3 scripts/make_cover.py --look C --frame c.jpg --text "HE COULDN'T|HEAR HE
 `|` breaks a line. Output is 1600×900 JPG.
 
 - **Labels.** A: "Devotional | Luke 1:63" (Russian «Размышление | От Луки 1:63»), the one verse the title comes from. B: the whole passage, "LUKE 1:57–66" («ЛУКИ 1:57–66»). C: the verse of the twist.
+- **Look C: one text size.** The setup and the turn are drawn at the same size (a long turn shrinks the whole block), so keep the turn short ("IN A MANGER", not "IN A FEEDING TROUGH"). When `--shift` moves the block down, the seasonal line moves to the top so the two never meet (owner, Dec 21 2026).
 - **Look C's turn** (`--key`) is circled by a hand-drawn orange ring. `--key-style box` puts it in a filled orange box instead; use the ring unless the owner asks for the box.
 - **Seasonal line.** `--season "ROAD TO CHRISTMAS"` («ПУТЬ К РОЖДЕСТВУ») adds the series line while a seasonal series runs. Leave it out otherwise.
 - **Framing.** `--focus-x` / `--focus-y` (0 to 1) move the crop, `--zoom` crops in. For B and C, move the face to the right third.
